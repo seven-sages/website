@@ -48,7 +48,7 @@ const emit = defineEmits(['toggleDrawer'])
           <LayoutProjectLogo class="h-10 w-auto" />
         </NuxtLink>
 
-        <nav class="flex items-center gap-6 lg:gap-10">
+        <nav class="flex items-center gap-5 md:gap-7 lg:gap-10">
           <LayoutNavbarLink
             v-for="link in navLinks"
             :key="link.name"

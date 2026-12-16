@@ -15,7 +15,7 @@ const inSection = computed(() => !props.external && route.path.startsWith(`${pro
   <NuxtLink
     :to="link"
     :target="external ? '_blank' : undefined"
-    class="text-base text-primary-900 transition duration-100 hover:text-primary-900"
+    class="text-lg text-primary-900 transition duration-100 hover:text-primary-900"
     :class="{ 'font-bold': inSection }"
   >
     <LayoutCenterUnderline>
