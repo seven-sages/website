@@ -59,10 +59,12 @@ defineExpose({
                 >
                   <NuxtLink
                     :to="link.link"
+                    :target="link.external ? '_blank' : undefined"
                     class="group lg:text-8 xl flex items-center rounded-lg p-2 text-5xl text-primary-900 hover:bg-gray-100 md:text-6xl"
                     @click="visible = false"
                   >
                     {{ link.name }}
+                    <BaseExternalMark v-if="link.external" />
                   </NuxtLink>
                 </li>
               </ul>

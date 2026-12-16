@@ -4,7 +4,6 @@ import { readItems, readSingleton } from '@directus/sdk'
 const { $directus } = useNuxtApp()
 interface IMaterials {
   id?: string
-  Header: string
   Material: Array<{ Material_id: string | number }>
 }
 
@@ -14,10 +13,10 @@ interface IMaterial {
   Link: string
 }
 
-const { data: pageData } = await useAsyncData('page:materials', async () => {
+const { data: pageData } = await useAsyncData('page:publications', async () => {
   const materials = (await $directus.request(
     readSingleton('Materials', {
-      fields: ['Header', 'Material.Material_id']
+      fields: ['Material.Material_id']
     })
   )) as IMaterials
 
@@ -44,17 +43,17 @@ const { data: pageData } = await useAsyncData('page:materials', async () => {
       .filter((item): item is IMaterial => Boolean(item))
   }
 
-  return { materials, material }
+  return material
 })
 
 if (!pageData.value) {
   throw createError({
     statusCode: 500,
-    statusMessage: 'Failed to load materials page'
+    statusMessage: 'Failed to load publications page'
   })
 }
 
-const { materials, material } = pageData.value
+const material = pageData.value
 </script>
 
 <template>
@@ -63,25 +62,26 @@ const { materials, material } = pageData.value
       <h1
         class="font-prata mb-4 text-center text-2xl font-bold text-primary-900 sm:text-3xl md:mb-6"
       >
-        {{ materials.Header }}
+        Publications
       </h1>
 
       <div v-if="!material.length">
         <p class="mb-4 text-center text-primary-900">
-          No research publication and material added yet
+          No publications added yet
         </p>
       </div>
       <div v-else>
         <ul class="mb-6 list-inside list-disc text-primary-800 sm:text-lg md:mb-8">
           <li
-            v-for="event in material"
-            :key="event.id"
+            v-for="item in material"
+            :key="item.id"
           >
             <a
-              :href="event.Link"
+              :href="item.Link"
               target="_blank"
+              rel="noopener noreferrer"
             >
-              {{ event.Content }}
+              {{ item.Content }}<BaseExternalMark />
             </a>
           </li>
         </ul>

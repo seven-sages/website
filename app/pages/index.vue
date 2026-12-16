@@ -34,29 +34,6 @@ interface FundingData {
   DFG_dark: string
 }
 
-interface NewsItem {
-  id: number | string
-  Title: string
-  Abstract: string
-  Abstract_Image: string
-  date_created: string
-}
-
-interface EventItem {
-  id?: string | number
-  Name: string
-  Day: string
-  Month: string
-  Year: string
-  Link: string
-  Location: string
-  Content?: string
-}
-
-function eventTimestamp(item: EventItem) {
-  return new Date(Number(item.Year), useMonthStringToNumber(item.Month)).getTime()
-}
-
 async function requestWithRetry<T>(run: () => Promise<T>, label: string): Promise<T> {
   const maxAttempts = import.meta.server ? 2 : 1
   let lastError: unknown
@@ -116,32 +93,6 @@ const { data: pageData } = await useAsyncData('page:index', async () => {
       )
     ])
 
-    const [newsItems, events] = await Promise.all([
-      requestSection(
-        'News',
-        () =>
-          $directus.request(
-            readItems('News', {
-              limit: 9,
-              sort: ['-date_created'],
-              fields: ['id', 'Title', 'Abstract', 'Abstract_Image', 'date_created'],
-              filter: { status: { _eq: 'published' } }
-            })
-          ) as Promise<NewsItem[]>,
-        []
-      ),
-      requestSection(
-        'Event',
-        () =>
-          $directus.request(
-            readItems('Event', {
-              fields: ['id', 'Name', 'Day', 'Month', 'Year', 'Link', 'Location', 'Content']
-            })
-          ) as Promise<EventItem[]>,
-        []
-      )
-    ])
-
     const strandIds = strandPage.Strands ?? []
     let strands: Strand[] = []
 
@@ -171,13 +122,6 @@ const { data: pageData } = await useAsyncData('page:index', async () => {
         .filter((strand): strand is Strand => Boolean(strand))
     }
 
-    const latestNews = [...newsItems]
-
-    const now = Date.now()
-    const forthcomingEvents = [...events]
-      .filter(event => eventTimestamp(event) > now)
-      .sort((a, b) => eventTimestamp(b) - eventTimestamp(a))
-
     return {
       hero,
       strandPage: {
@@ -185,8 +129,6 @@ const { data: pageData } = await useAsyncData('page:index', async () => {
         Tagline: strandPage.Tagline || fallbackStrandsPage.Tagline
       },
       strands,
-      latestNews,
-      forthcomingEvents,
       funding
     }
   } catch (error) {
@@ -198,8 +140,6 @@ const { data: pageData } = await useAsyncData('page:index', async () => {
       hero: null,
       strandPage: fallbackStrandsPage,
       strands: [] as Strand[],
-      latestNews: [] as NewsItem[],
-      forthcomingEvents: [] as EventItem[],
       funding: null as FundingData | null
     }
   }
@@ -209,7 +149,7 @@ if (!pageData.value) {
   throw createError({ statusCode: 500, statusMessage: 'Failed to load homepage content' })
 }
 
-const { hero, strandPage, strands, latestNews, forthcomingEvents, funding } = pageData.value
+const { hero, strandPage, strands, funding } = pageData.value
 
 definePageMeta({
   layout: 'landing-page'
@@ -223,8 +163,6 @@ definePageMeta({
       :strand-page="strandPage"
       :strands="strands"
     />
-    <HomeLatestNews :items="latestNews" />
-    <HomeForthcomingEvents :events="forthcomingEvents" />
     <HomeFunding :item="funding" />
   </div>
 </template>

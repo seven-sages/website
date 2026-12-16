@@ -35,6 +35,15 @@ export default defineNuxtConfig({
     }
   },
 
+  routeRules: {
+    '/gender': { redirect: { to: '/about#gender', statusCode: 301 } },
+    '/genre': { redirect: { to: '/about#genre', statusCode: 301 } },
+    '/edition': { redirect: { to: 'https://edition.seven-sages-of-rome.org/', statusCode: 301 } },
+    '/materials': { redirect: { to: '/publications', statusCode: 301 } },
+    '/news/**': { redirect: { to: '/', statusCode: 301 } },
+    '/events/**': { redirect: { to: '/', statusCode: 301 } }
+  },
+
   compatibilityDate: '2025-01-15',
 
   eslint: {

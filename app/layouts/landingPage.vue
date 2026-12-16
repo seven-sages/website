@@ -9,10 +9,7 @@ function toggleDrawer() {
 <template>
   <main>
     <LayoutMobileNavbar ref="drawer" />
-    <LayoutNavbar
-      index
-      @toggle-drawer="toggleDrawer"
-    />
+    <LayoutNavbar @toggle-drawer="toggleDrawer" />
     <div
       ref="main"
       class="bg-[#FCFCFA]"
