@@ -1,11 +1,9 @@
 <script setup lang="ts">
 defineProps<{
-  name?: string;
-  link?: string;
+  name?: string
+  link?: string
   index: boolean
-}>();
-
-const { y } = useWindowScroll()
+}>()
 </script>
 
 <template>
@@ -18,5 +16,6 @@ const { y } = useWindowScroll()
     </LayoutCenterUnderline>
   </NuxtLink>
 </template>
+
 <style scoped>
 </style>

@@ -1,26 +1,27 @@
 <script setup lang="ts">
-const visible = ref(false);
+import { navLinks } from '~/constants/navigation'
 
-import { navLinks } from "~/constants/navigation";
+const visible = ref(false)
 
 function toggle(value: boolean) {
-  visible.value = value;
+  visible.value = value
 }
 
 function closeDrawer() {
-  visible.value = false;
+  visible.value = false
 }
 
 defineExpose({
-  toggle,
-});
+  toggle
+})
 </script>
+
 <template>
   <UDrawer
     v-model:open="visible"
     direction="left"
     :handle="false"
-    :content="{ class: 'w-full max-w-none rounded-none h-full p-0' }"
+    :ui="{ content: 'w-full max-w-none rounded-none h-full p-0' }"
   >
     <template #content>
       <div class="flex h-full flex-col">
@@ -37,9 +38,9 @@ defineExpose({
           <span>
             <button
               class="rtL:ml-6 md:p-4 ltr:mr-6"
-              @click="closeDrawer"
               tabindex="0"
               aria-label="menu"
+              @click="closeDrawer"
             >
               <div
                 class="absolute mb-0 h-1 w-10 rotate-45 bg-black transition-all"
@@ -52,7 +53,10 @@ defineExpose({
           <ul class="m-0 list-none p-4">
             <li>
               <ul class="m-0 list-none overflow-hidden p-0">
-                <li v-for="link in navLinks" :key="link.name">
+                <li
+                  v-for="link in navLinks"
+                  :key="link.name"
+                >
                   <NuxtLink
                     :to="link.link"
                     class="group lg:text-8 xl flex items-center rounded-lg p-2 text-5xl text-primary-900 hover:bg-gray-100 md:text-6xl"

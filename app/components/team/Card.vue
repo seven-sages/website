@@ -1,13 +1,13 @@
 <script setup lang="ts">
 defineProps<{
-  name?: string;
-  title?: string;
-  description?: string;
-  image?: string;
-  alt?: string;
-  mail?: string;
-  twitter?: string;
-}>();
+  name?: string
+  title?: string
+  description?: string
+  image?: string
+  alt?: string
+  mail?: string
+  twitter?: string
+}>()
 </script>
 
 <template>
@@ -23,7 +23,7 @@ defineProps<{
             class="h-full w-full rounded-xl object-cover shadow-xl shadow-black/40"
             :src="image"
             :alt="alt"
-          />
+          >
         </div>
         <div
           class="rounded-sxl absolute inset-0 h-full w-full bg-black/80 px-4 text-center text-slate-200 backface-hidden transform-[rotateY(180deg)]"

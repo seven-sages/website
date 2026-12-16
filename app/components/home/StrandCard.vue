@@ -1,45 +1,46 @@
 <script setup lang="ts">
 const props = defineProps<{
-  header?: string;
-  content?: string;
-  link?: string;
-  img?: string;
-  position: number;
-}>();
+  header?: string
+  content?: string
+  link?: string
+  img?: string
+  position: number
+}>()
 
 const imageColumnClasses = computed(() => {
-  return props.position % 2 === 0 ? "order-1 md:order-1" : "order-1 md:order-2";
-});
+  return props.position % 2 === 0 ? 'order-1 md:order-1' : 'order-1 md:order-2'
+})
 
 const cardColumnClasses = computed(() => {
-  return props.position % 2 === 0 ? "order-2 md:order-2" : "order-2 md:order-1";
-});
+  return props.position % 2 === 0 ? 'order-2 md:order-2' : 'order-2 md:order-1'
+})
 
 const cardIsLeft = computed(() => {
-  return props.position % 2 !== 0;
-});
+  return props.position % 2 !== 0
+})
 
 const cardTone = computed(() => {
   const tones = [
-    "bg-strand-1",
-    "bg-strand-2",
-    "bg-strand-3",
-    "bg-strand-4",
-  ];
+    'bg-strand-1',
+    'bg-strand-2',
+    'bg-strand-3',
+    'bg-strand-4'
+  ]
 
-  return tones[props.position % tones.length];
-});
+  return tones[props.position % tones.length]
+})
 
 const headerAlignmentClasses = computed(() => {
   return cardIsLeft.value
-    ? "md:self-end md:text-right"
-    : "md:self-start md:text-left";
-});
+    ? 'md:self-end md:text-right'
+    : 'md:self-start md:text-left'
+})
 
 const moreAlignmentClasses = computed(() => {
-  return cardIsLeft.value ? "md:self-start" : "md:self-end";
-});
+  return cardIsLeft.value ? 'md:self-start' : 'md:self-end'
+})
 </script>
+
 <template>
   <article class="grid grid-cols-1 gap-4 md:grid-cols-2">
     <div :class="imageColumnClasses">
@@ -50,7 +51,7 @@ const moreAlignmentClasses = computed(() => {
           :src="img"
           :alt="header"
           class="h-full w-full object-cover object-center"
-        />
+        >
       </div>
     </div>
     <div :class="cardColumnClasses">

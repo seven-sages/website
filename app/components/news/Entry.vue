@@ -1,14 +1,15 @@
 <script setup lang="ts">
 const props = defineProps<{
-  id: number;
-  header: string;
-  abstract: string;
-  img: string | null;
-  date: string;
-}>();
+  id: number | string
+  header: string
+  abstract: string
+  img: string | null
+  date: string
+}>()
 
 const link = `/news/${props.id}`
 </script>
+
 <template>
   <NuxtLink :href="link">
     <article class="flex h-full min-h-64 w-full bg-white pr-8 transition">
@@ -18,19 +19,26 @@ const link = `/news/${props.id}`
           class="flex items-center justify-between gap-4 text-xs font-bold uppercase text-primary-900"
         >
           <span>{{ useDateFormat(date, 'YYYY', { locales: 'en-US' }) }}</span>
-          <span class="w-px flex-1 bg-gray-900/10"></span>
+          <span class="w-px flex-1 bg-gray-900/10" />
           <span>{{ useDateFormat(date, 'MMM DD', { locales: 'en-US' }) }}</span>
         </time>
       </div>
 
-      <div v-if="img" class="hidden sm:block sm:basis-56 sm:shrink-0">
+      <div
+        v-if="img"
+        class="hidden sm:block sm:basis-56 sm:shrink-0"
+      >
         <img
           alt=""
           :src="img"
           class="aspect-square size-64 rounded-xl object-cover"
-        />
+        >
       </div>
-      <div v-else class="hidden sm:block sm:basis-px sm:shrink-0" aria-hidden="true" />
+      <div
+        v-else
+        class="hidden sm:block sm:basis-px sm:shrink-0"
+        aria-hidden="true"
+      />
 
       <div class="flex flex-1 flex-col justify-between">
         <div class="p-4 sm:border-l-transparent sm:p-6">
@@ -39,7 +47,10 @@ const link = `/news/${props.id}`
               {{ header }}
             </h3>
           </a>
-          <div class="mt-2 line-clamp-3 text-sm/relaxed text-primary-800 [&_p]:m-0 [&_p]:inline" v-html="abstract" />
+          <div
+            class="mt-2 line-clamp-3 text-sm/relaxed text-primary-800 [&_p]:m-0 [&_p]:inline"
+            v-html="abstract"
+          />
         </div>
 
         <div class="sm:flex sm:items-end sm:justify-end">

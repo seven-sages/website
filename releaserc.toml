@@ -1,0 +1,21 @@
+[semantic_release]
+commit_message = "chore(release): {version}"
+tag_format = "v{version}"
+allow_zero_version = false
+version_variables = ["package.json:version"]
+
+[semantic_release.branches.main]
+match = "main"
+prerelease = false
+
+[semantic_release.branches.dev]
+match = "dev"
+prerelease = true
+prerelease_token = "rc"
+
+[semantic_release.changelog]
+exclude_commit_patterns = ['''^chore\(release\):''']
+
+[semantic_release.remote]
+type = "github"
+token = { env = "GH_TOKEN" }

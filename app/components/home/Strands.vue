@@ -1,24 +1,25 @@
 <script setup lang="ts">
-const { getAssetUrl: img } = useDirectusAssetUrl();
+const { getAssetUrl: img } = useDirectusAssetUrl()
 interface StrandsPage {
-  id?: string;
-  Header: string;
-  Tagline: string;
+  id?: string
+  Header: string
+  Tagline: string
 }
 
 interface Strand {
-  id?: string | number;
-  Header: string;
-  Content: string;
-  Link: string;
-  Image: string;
+  id?: string | number
+  Header: string
+  Content: string
+  Link: string
+  Image: string
 }
 
 defineProps<{
-  strandPage: StrandsPage;
-  strands: Strand[];
-}>();
+  strandPage: StrandsPage
+  strands: Strand[]
+}>()
 </script>
+
 <template>
   <section class="space-y-12 px-4 md:px-8 xl:px-24">
     <header class="text-center">

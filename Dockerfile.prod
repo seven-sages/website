@@ -1,0 +1,39 @@
+FROM ghcr.io/pnpm/pnpm:12.21.0@sha256:168feba88e6a1684c99a62cbf4fe361d4e683e2a6c920d3b0acde7e15a28b62d AS base
+
+RUN pnpm runtime set node 22.23.5 -g
+
+WORKDIR /app
+
+FROM base AS builder
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+
+RUN pnpm install --frozen-lockfile
+
+COPY . .
+
+ARG VERSION
+RUN NUXT_PUBLIC_APP_VERSION="$VERSION" pnpm build
+
+FROM node:22.23.5-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694 AS runner
+
+RUN apk upgrade --no-cache \
+    && rm -rf /usr/local/lib/node_modules /opt/yarn-* \
+        /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+        /usr/local/bin/yarn /usr/local/bin/yarnpkg \
+    && addgroup -g 1001 -S nodejs \
+    && adduser -S -u 1001 -G nodejs -h /app nuxt
+
+WORKDIR /app
+
+COPY --from=builder --chown=nuxt:nodejs /app/.output ./.output
+
+USER nuxt
+
+EXPOSE 3000
+
+ENV NODE_ENV=production
+ENV NUXT_HOST=0.0.0.0
+ENV NUXT_PORT=3000
+
+CMD ["node", ".output/server/index.mjs"]
