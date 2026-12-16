@@ -25,15 +25,6 @@ interface Strand {
   Image: string
 }
 
-interface FundingData {
-  id?: string
-  Header: string
-  UKRI_light: string
-  UKRI_dark: string
-  DFG_light: string
-  DFG_dark: string
-}
-
 async function requestWithRetry<T>(run: () => Promise<T>, label: string): Promise<T> {
   const maxAttempts = import.meta.server ? 2 : 1
   let lastError: unknown
@@ -75,7 +66,7 @@ async function requestSection<T>(label: string, run: () => Promise<T>, fallback:
 
 const { data: pageData } = await useAsyncData('page:index', async () => {
   try {
-    const [hero, strandPage, funding] = await Promise.all([
+    const [hero, strandPage] = await Promise.all([
       requestSection(
         'Hero',
         () => $directus.request(readSingleton('Hero', { fields: ['id', 'Header', 'Tagline', 'Image'] })) as Promise<HeroData>,
@@ -85,11 +76,6 @@ const { data: pageData } = await useAsyncData('page:index', async () => {
         'Strands',
         () => $directus.request(readSingleton('Strands', { fields: ['id', 'Header', 'Tagline', 'Strands'] })) as Promise<StrandsPage>,
         { id: undefined, Header: fallbackStrandsPage.Header, Tagline: fallbackStrandsPage.Tagline, Strands: [] } as StrandsPage
-      ),
-      requestSection(
-        'Funding',
-        () => $directus.request(readSingleton('Funding', { fields: ['id', 'Header', 'UKRI_light', 'UKRI_dark', 'DFG_light', 'DFG_dark'] })) as Promise<FundingData>,
-        null as FundingData | null
       )
     ])
 
@@ -128,8 +114,7 @@ const { data: pageData } = await useAsyncData('page:index', async () => {
         Header: strandPage.Header || fallbackStrandsPage.Header,
         Tagline: strandPage.Tagline || fallbackStrandsPage.Tagline
       },
-      strands,
-      funding
+      strands
     }
   } catch (error) {
     if (import.meta.server) {
@@ -139,8 +124,7 @@ const { data: pageData } = await useAsyncData('page:index', async () => {
     return {
       hero: null,
       strandPage: fallbackStrandsPage,
-      strands: [] as Strand[],
-      funding: null as FundingData | null
+      strands: [] as Strand[]
     }
   }
 })
@@ -149,7 +133,7 @@ if (!pageData.value) {
   throw createError({ statusCode: 500, statusMessage: 'Failed to load homepage content' })
 }
 
-const { hero, strandPage, strands, funding } = pageData.value
+const { hero, strandPage, strands } = pageData.value
 
 definePageMeta({
   layout: 'landing-page'
@@ -157,12 +141,11 @@ definePageMeta({
 </script>
 
 <template>
-  <div class="grid grid-cols-1 justify-center gap-y-24">
+  <div class="grid grid-cols-1 justify-center gap-y-[clamp(4rem,7vw,9rem)]">
     <HomeHero :hero="hero" />
     <HomeStrands
       :strand-page="strandPage"
       :strands="strands"
     />
-    <HomeFunding :item="funding" />
   </div>
 </template>
