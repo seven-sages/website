@@ -53,5 +53,12 @@ export default defineNuxtConfig({
         braceStyle: '1tbs'
       }
     }
+  },
+
+  fonts: {
+    families: [
+      // 300 is for the homepage statement; the rest are the weights already in use.
+      { name: 'Inter', weights: [300, 400, 500, 600, 700], styles: ['normal', 'italic'] }
+    ]
   }
 })

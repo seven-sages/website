@@ -101,3 +101,19 @@ div {
 .router-link-active {
   font-weight: 700;
 }
+
+/* Content waiting to scroll into view; see plugins/scroll-reveal.client.ts. */
+html.has-scroll-reveal [data-scroll-reveal-observed="true"]:not([data-scroll-revealed="true"]) {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-scroll-reveal-observed] {
+        opacity: 1 !important;
+    }
+}
+
+/* See components/layout/CursorRing.vue. */
+html.has-cursor-ring :is([data-cursor-open], [data-cursor-open] *) {
+    cursor: none;
+}

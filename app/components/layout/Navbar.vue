@@ -5,8 +5,11 @@ const emit = defineEmits(['toggleDrawer'])
 </script>
 
 <template>
-  <header class="sticky top-0 z-50">
-    <div class="w-full border-b bg-[#FCFCFA] px-8 py-1 sm:hidden">
+  <header
+    class="sticky top-0 z-50"
+    data-scroll-reveal-ignore
+  >
+    <div class="w-full bg-[#FCFCFA] px-8 py-1 sm:hidden">
       <div class="flex items-center justify-between">
         <NuxtLink
           to="/"
@@ -38,7 +41,7 @@ const emit = defineEmits(['toggleDrawer'])
       </div>
     </div>
 
-    <div class="hidden border-b border-gray-200 bg-[#FCFCFA] px-8 sm:block">
+    <div class="hidden bg-[#FCFCFA] px-8 sm:block">
       <div class="mx-auto flex h-14 items-center justify-between">
         <NuxtLink
           to="/"

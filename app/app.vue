@@ -44,5 +44,6 @@ useServerSeoMeta({
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
+    <LayoutCursorRing />
   </UApp>
 </template>
