@@ -57,12 +57,12 @@ useSeoMeta({ description: person.Tagline ?? undefined })
     </header>
 
     <div class="mt-4 grid grid-cols-1 items-start gap-[clamp(2rem,5vw,7rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,2.7fr)]">
-      <figure class="grid aspect-square place-items-center overflow-hidden bg-primary-100">
+      <figure class="grid aspect-3/4 place-items-center overflow-hidden bg-primary-100">
         <img
           v-if="portrait"
           :src="portrait"
           :alt="person.Name"
-          class="aspect-square w-full object-cover object-[50%_25%]"
+          class="aspect-3/4 w-full object-cover object-[50%_25%]"
         >
         <span
           v-else

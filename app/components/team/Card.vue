@@ -19,14 +19,14 @@ const portrait = computed(() => img(props.person.Image, { width: 800, format: 'w
       :aria-label="person.Name"
       class="absolute inset-0 z-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-900"
     />
-    <div class="grid aspect-square place-items-center overflow-hidden bg-primary-100">
+    <div class="grid aspect-3/4 place-items-center overflow-hidden bg-primary-100">
       <img
         v-if="portrait"
         :src="portrait"
         alt=""
         loading="lazy"
         decoding="async"
-        class="aspect-square w-full object-cover object-[50%_25%] transition-transform duration-500 ease-out group-focus-within:scale-[1.03] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        class="aspect-3/4 w-full object-cover object-[50%_25%] transition-transform duration-500 ease-out group-focus-within:scale-[1.03] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       >
       <span
         v-else
