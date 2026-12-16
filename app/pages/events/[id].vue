@@ -1,47 +1,47 @@
 <script setup lang="ts">
-import { readItem } from "@directus/sdk";
+import { readItem } from '@directus/sdk'
 
-const router = useRoute();
-const { $directus } = useNuxtApp();
+const router = useRoute()
+const { $directus } = useNuxtApp()
 const eventId = Array.isArray(router.params.id)
   ? router.params.id[0]
-  : router.params.id;
+  : router.params.id
 
 if (!eventId) {
-  throw createError({ statusCode: 404, statusMessage: "Event not found" });
+  throw createError({ statusCode: 404, statusMessage: 'Event not found' })
 }
 
 interface IEvent {
-  id?: string | number;
-  Name: string;
-  Day: string;
-  Month: string;
-  Year: string;
-  Link: string;
-  Location: string;
-  Content?: string;
-  date?: Date;
+  id?: string | number
+  Name: string
+  Day: string
+  Month: string
+  Year: string
+  Link: string
+  Location: string
+  Content?: string
+  date?: Date
 }
 
 const { data: pageData } = await useAsyncData(
   `page:event:${eventId}`,
   async () => {
     const event = (await $directus.request(
-      readItem("Event", eventId),
-    )) as IEvent;
-    return { event };
-  },
-);
+      readItem('Event', eventId)
+    )) as IEvent
+    return { event }
+  }
+)
 
 if (!pageData.value) {
-  throw createError({ statusCode: 500, statusMessage: "Failed to load event" });
+  throw createError({ statusCode: 500, statusMessage: 'Failed to load event' })
 }
 
-const { event } = pageData.value;
+const { event } = pageData.value
 
 const hasDate = computed(() => {
-  return event.Day || event.Month || event.Year;
-});
+  return event.Day || event.Month || event.Year
+})
 </script>
 
 <template>
@@ -77,8 +77,14 @@ const hasDate = computed(() => {
             </h1>
             <address class="mb-6 flex items-center text-primary-800 not-italic">
               <div class="flex w-full flex-col justify-between sm:flex-row">
-                <div v-show="hasDate" class="flex items-center space-x-2">
-                  <Icon name="carbon:calendar" class="size-6" />
+                <div
+                  v-show="hasDate"
+                  class="flex items-center space-x-2"
+                >
+                  <Icon
+                    name="carbon:calendar"
+                    class="size-6"
+                  />
                   <p class="text-lg text-primary-800">
                     {{ event.Day }} {{ event.Month }} {{ event.Year }}
                   </p>
@@ -87,7 +93,10 @@ const hasDate = computed(() => {
                   v-show="event.Location"
                   class="flex items-center space-x-2"
                 >
-                  <Icon name="carbon:location" class="size-6" />
+                  <Icon
+                    name="carbon:location"
+                    class="size-6"
+                  />
                   <p class="text-lg text-primary-800">
                     {{ event.Location }}
                   </p>
@@ -98,12 +107,13 @@ const hasDate = computed(() => {
           <div
             class="rich-text mb-6 text-justify text-primary-900 sm:text-lg md:mb-8"
             v-html="event.Content"
-          ></div>
+          />
         </article>
       </div>
     </div>
   </div>
 </template>
+
 <style scoped>
 :deep(img) {
   margin-top: 1rem;

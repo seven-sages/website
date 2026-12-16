@@ -22,7 +22,7 @@
               loading="lazy"
               alt="Photo by Minh Pham"
               class="absolute inset-0 h-full w-full object-cover object-center transition duration-200 group-hover:scale-110"
-            />
+            >
           </a>
 
           <div class="flex flex-1 flex-col p-4 sm:p-6">
@@ -30,8 +30,7 @@
               <a
                 href="#"
                 class="transition duration-100 hover:text-[var(--color-link)] active:text-[var(--color-link)]"
-                >Blog Entry 1</a
-              >
+              >Blog Entry 1</a>
             </h2>
 
             <p class="mb-8 text-primary-800">
@@ -51,7 +50,7 @@
                     loading="lazy"
                     alt="Photo by Brock Wegner"
                     class="h-full w-full object-cover object-center"
-                  />
+                  >
                 </div>
 
                 <div>
@@ -60,9 +59,7 @@
                 </div>
               </div>
 
-              <span class="rounded border px-2 py-1 text-sm text-primary-800"
-                >Article</span
-              >
+              <span class="rounded border px-2 py-1 text-sm text-primary-800">Article</span>
             </div>
           </div>
         </div>
@@ -76,7 +73,7 @@
               loading="lazy"
               alt="Photo by Minh Pham"
               class="absolute inset-0 h-full w-full object-cover object-center transition duration-200 group-hover:scale-110"
-            />
+            >
           </a>
 
           <div class="flex flex-1 flex-col p-4 sm:p-6">
@@ -84,8 +81,7 @@
               <a
                 href="#"
                 class="transition duration-100 hover:text-[var(--color-link)] active:text-[var(--color-link)]"
-                >Blog Entry 2</a
-              >
+              >Blog Entry 2</a>
             </h2>
 
             <p class="mb-8 text-primary-800">
@@ -105,7 +101,7 @@
                     loading="lazy"
                     alt="Photo by Brock Wegner"
                     class="h-full w-full object-cover object-center"
-                  />
+                  >
                 </div>
 
                 <div>
@@ -114,9 +110,7 @@
                 </div>
               </div>
 
-              <span class="rounded border px-2 py-1 text-sm text-primary-800"
-                >Article</span
-              >
+              <span class="rounded border px-2 py-1 text-sm text-primary-800">Article</span>
             </div>
           </div>
         </div>
@@ -130,7 +124,7 @@
               loading="lazy"
               alt="Photo by Minh Pham"
               class="absolute inset-0 h-full w-full object-cover object-center transition duration-200 group-hover:scale-110"
-            />
+            >
           </a>
 
           <div class="flex flex-1 flex-col p-4 sm:p-6">
@@ -138,8 +132,7 @@
               <a
                 href="#"
                 class="transition duration-100 hover:text-[var(--color-link)] active:text-[var(--color-link)]"
-                >Blog Entry 3</a
-              >
+              >Blog Entry 3</a>
             </h2>
 
             <p class="mb-8 text-primary-800">
@@ -159,7 +152,7 @@
                     loading="lazy"
                     alt="Photo by Brock Wegner"
                     class="h-full w-full object-cover object-center"
-                  />
+                  >
                 </div>
 
                 <div>
@@ -168,9 +161,7 @@
                 </div>
               </div>
 
-              <span class="rounded border px-2 py-1 text-sm text-primary-800"
-                >Article</span
-              >
+              <span class="rounded border px-2 py-1 text-sm text-primary-800">Article</span>
             </div>
           </div>
         </div>
@@ -184,7 +175,7 @@
               loading="lazy"
               alt="Photo by Minh Pham"
               class="absolute inset-0 h-full w-full object-cover object-center transition duration-200 group-hover:scale-110"
-            />
+            >
           </a>
 
           <div class="flex flex-1 flex-col p-4 sm:p-6">
@@ -192,8 +183,7 @@
               <a
                 href="#"
                 class="transition duration-100 hover:text-[var(--color-link)] active:text-[var(--color-link)]"
-                >Blog Entry 4</a
-              >
+              >Blog Entry 4</a>
             </h2>
 
             <p class="mb-8 text-primary-800">
@@ -213,7 +203,7 @@
                     loading="lazy"
                     alt="Photo by Brock Wegner"
                     class="h-full w-full object-cover object-center"
-                  />
+                  >
                 </div>
 
                 <div>
@@ -222,9 +212,7 @@
                 </div>
               </div>
 
-              <span class="rounded border px-2 py-1 text-sm text-primary-800"
-                >Article</span
-              >
+              <span class="rounded border px-2 py-1 text-sm text-primary-800">Article</span>
             </div>
           </div>
         </div>

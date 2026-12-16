@@ -8,7 +8,7 @@
   },
   "prettier.enable": false,
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": true
+    "source.fixAll.eslint": "explicit"
   },
   "editor.formatOnSave": false,
   "files.associations": {
@@ -17,16 +17,13 @@
   "cSpell.words": [
     "antfu",
     "composables",
-    "headlessui",
-    "heroicons",
     "Iconify",
-    "nuxi",
     "nuxt",
     "nuxtjs",
-    "pinia",
     "tailwindcss",
     "Unplugin",
     "vite",
     "vueuse"
-  ]
+  ],
+  "eslint.useFlatConfig": true
 }

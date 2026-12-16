@@ -1,0 +1,46 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "baseBranchPatterns": [
+    "dev"
+  ],
+  "dependencyDashboardApproval": true,
+  "minimumReleaseAge": "7 days",
+  "prConcurrentLimit": 5,
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "postUpdateOptions": [
+    "pnpmDedupe"
+  ],
+  "vulnerabilityAlerts": {
+    "dependencyDashboardApproval": false,
+    "minimumReleaseAge": null
+  },
+  "packageRules": [
+    {
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "non-major ({{manager}})",
+      "groupSlug": "non-major-{{manager}}"
+    },
+    {
+      "matchPackageNames": [
+        "@nuxt/*",
+        "nuxt*"
+      ],
+      "groupName": "nuxt"
+    },
+    {
+      "matchPackageNames": [
+        "vue*",
+        "@vue/*"
+      ],
+      "groupName": "vue"
+    }
+  ]
+}

@@ -1,96 +1,96 @@
 <script setup lang="ts">
-import { readItems, readSingleton } from "@directus/sdk";
+import { readItems, readSingleton } from '@directus/sdk'
 
-const { $directus } = useNuxtApp();
-const { getAssetUrl: img } = useDirectusAssetUrl();
+const { $directus } = useNuxtApp()
+const { getAssetUrl: img } = useDirectusAssetUrl()
 
 interface IPerson {
-  id?: string | number;
-  Name: string;
-  Tagline: string;
-  Description: string;
-  Image: string;
-  Twitter_Account: string;
-  Mail_Address: string;
-  Type: string;
-  Active: boolean;
+  id?: string | number
+  Name: string
+  Tagline: string
+  Description: string
+  Image: string
+  Twitter_Account: string
+  Mail_Address: string
+  Type: string
+  Active: boolean
 }
 
 interface ITeamPerson {
-  id: number;
-  Person_id: number;
+  id: number
+  Person_id: number
 }
 
 interface ITeam {
-  Team_Member_Title: string;
-  Team_Members: ITeamPerson[];
-  Advisory_Board_Members_Title: string;
-  Advisory_Board_Members: ITeamPerson[];
-  StudentAssistant: ITeamPerson[];
-  Former_Members_Title: string;
+  Team_Member_Title: string
+  Team_Members: ITeamPerson[]
+  Advisory_Board_Members_Title: string
+  Advisory_Board_Members: ITeamPerson[]
+  StudentAssistant: ITeamPerson[]
+  Former_Members_Title: string
 }
 
 export interface IStudentAssistant {
-  id: number;
-  Name: string;
-  Role: string;
-  Affiliation: string;
+  id: number
+  Name: string
+  Role: string
+  Affiliation: string
 }
 
 async function fetchPeopleByIds(ids: number[]) {
   if (!ids.length) {
-    return [] as IPerson[];
+    return [] as IPerson[]
   }
 
   return (await $directus.request(
-    readItems("Person", {
+    readItems('Person', {
       filter: {
         id: {
-          _in: ids,
-        },
-      },
-    }),
-  )) as IPerson[];
+          _in: ids
+        }
+      }
+    })
+  )) as IPerson[]
 }
 
-const { data: pageData } = await useAsyncData("page:team", async () => {
+const { data: pageData } = await useAsyncData('page:team', async () => {
   const team = (await $directus.request(
-    readSingleton("Team", {
-      fields: ["*.*"],
-    }),
-  )) as ITeam;
+    readSingleton('Team', {
+      fields: ['*.*']
+    })
+  )) as ITeam
 
   const [teamPeople, advisoryPeople, studentAssistants] = await Promise.all([
     fetchPeopleByIds(
-      team.Team_Members.map((teamMember) => teamMember.Person_id),
+      team.Team_Members.map(teamMember => teamMember.Person_id)
     ),
     fetchPeopleByIds(
       team.Advisory_Board_Members.map(
-        (advisoryBoardMember) => advisoryBoardMember.Person_id,
-      ),
+        advisoryBoardMember => advisoryBoardMember.Person_id
+      )
     ),
-    $directus.request(readItems("Student_Assistant")) as Promise<
+    $directus.request(readItems('Student_Assistant')) as Promise<
       IStudentAssistant[]
-    >,
-  ]);
+    >
+  ])
 
   return {
     team,
-    teamMembers: teamPeople.filter((member) => member.Active),
-    formerTeamMembers: teamPeople.filter((member) => !member.Active),
-    advisoryBoardMembers: advisoryPeople.filter((member) => member.Active),
+    teamMembers: teamPeople.filter(member => member.Active),
+    formerTeamMembers: teamPeople.filter(member => !member.Active),
+    advisoryBoardMembers: advisoryPeople.filter(member => member.Active),
     formerAdvisoryBoardMembers: advisoryPeople.filter(
-      (member) => !member.Active,
+      member => !member.Active
     ),
-    studentAssistants,
-  };
-});
+    studentAssistants
+  }
+})
 
 if (!pageData.value) {
   throw createError({
     statusCode: 500,
-    statusMessage: "Failed to load team page",
-  });
+    statusMessage: 'Failed to load team page'
+  })
 }
 
 const {
@@ -99,8 +99,8 @@ const {
   formerTeamMembers,
   advisoryBoardMembers,
   formerAdvisoryBoardMembers,
-  studentAssistants,
-} = pageData.value;
+  studentAssistants
+} = pageData.value
 </script>
 
 <template>
@@ -128,7 +128,10 @@ const {
           :twitter="item.Twitter_Account"
         />
       </div>
-      <div class="mt-10 mb-10 md:mb-16" v-show="studentAssistants.length">
+      <div
+        v-show="studentAssistants.length"
+        class="mt-10 mb-10 md:mb-16"
+      >
         <h3
           class="font-prata mb-4 text-center text-lg font-bold text-primary-900 md:mb-6 lg:text-xl"
         >
@@ -167,8 +170,8 @@ const {
         />
       </div>
       <div
-        class="mt-10 mb-10 md:mb-16"
         v-show="formerTeamMembers.length || formerAdvisoryBoardMembers.length"
+        class="mt-10 mb-10 md:mb-16"
       >
         <h2
           class="font-prata mb-4 text-center text-2xl font-bold text-primary-900 md:mb-6 lg:text-3xl"

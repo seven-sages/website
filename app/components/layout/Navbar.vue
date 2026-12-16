@@ -1,40 +1,40 @@
 <script setup lang="ts">
-import { useScroll } from "@vueuse/core";
-import { internalNavLinks, projectTierLinks } from "~/constants/navigation";
+import { useScroll } from '@vueuse/core'
+import { internalNavLinks, projectTierLinks } from '~/constants/navigation'
 
 defineProps<{
-  index: boolean;
-}>();
+  index: boolean
+}>()
 
-const emit = defineEmits(["toggleDrawer"]);
-const scrollTarget = import.meta.client ? window : undefined;
-const { y } = useScroll(scrollTarget);
-const showDesktopTopTier = ref(true);
-const ignoreNextScrollChange = ref(false);
+const emit = defineEmits(['toggleDrawer'])
+const scrollTarget = import.meta.client ? window : undefined
+const { y } = useScroll(scrollTarget)
+const showDesktopTopTier = ref(true)
+const ignoreNextScrollChange = ref(false)
 
 watch(y, (currentY, previousY = 0) => {
   if (currentY <= 0) {
-    ignoreNextScrollChange.value = false;
-    showDesktopTopTier.value = true;
-    return;
+    ignoreNextScrollChange.value = false
+    showDesktopTopTier.value = true
+    return
   }
 
   if (ignoreNextScrollChange.value) {
-    ignoreNextScrollChange.value = false;
-    return;
+    ignoreNextScrollChange.value = false
+    return
   }
 
   if (currentY === previousY) {
-    return;
+    return
   }
 
-  const nextShowDesktopTopTier = currentY < previousY;
+  const nextShowDesktopTopTier = currentY < previousY
 
   if (nextShowDesktopTopTier !== showDesktopTopTier.value) {
-    showDesktopTopTier.value = nextShowDesktopTopTier;
-    ignoreNextScrollChange.value = true;
+    showDesktopTopTier.value = nextShowDesktopTopTier
+    ignoreNextScrollChange.value = true
   }
-});
+})
 </script>
 
 <template>
@@ -86,7 +86,10 @@ watch(y, (currentY, previousY = 0) => {
           </NuxtLink>
 
           <nav class="flex items-center gap-8">
-            <template v-for="link in projectTierLinks" :key="link.name">
+            <template
+              v-for="link in projectTierLinks"
+              :key="link.name"
+            >
               <a
                 v-if="link.external"
                 :href="link.link"
@@ -119,8 +122,8 @@ watch(y, (currentY, previousY = 0) => {
           <nav class="flex items-center gap-10">
             <LayoutNavbarLink
               v-for="link in internalNavLinks"
-              :index="index"
               :key="link.name"
+              :index="index"
               :link="link.link"
               :name="link.name"
             />

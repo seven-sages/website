@@ -1,53 +1,54 @@
 <script setup lang="ts">
-import { readItems } from "@directus/sdk";
+import { readItems } from '@directus/sdk'
 
-const { $directus } = useNuxtApp();
+const { $directus } = useNuxtApp()
 
 interface IEvent {
-  id?: string | number;
-  Name: string;
-  Day: string;
-  Month: string;
-  Year: string;
-  Link: string;
-  Location: string;
-  Content: string;
+  id?: string | number
+  Name: string
+  Day: string
+  Month: string
+  Year: string
+  Link: string
+  Location: string
+  Content: string
 }
 
 function eventTimestamp(item: IEvent) {
   return new Date(
     Number(item.Year),
-    useMonthStringToNumber(item.Month),
-  ).getTime();
+    useMonthStringToNumber(item.Month)
+  ).getTime()
 }
 
 const { data: pageData } = await useAsyncData(
-  "page:events-overview",
+  'page:events-overview',
   async () => {
-    const items = (await $directus.request(readItems("Event"))) as IEvent[];
-    const now = Date.now();
+    const items = (await $directus.request(readItems('Event'))) as IEvent[]
+    const now = Date.now()
 
     const forthcomingEvents = items
-      .filter((item) => eventTimestamp(item) > now)
-      .sort((a, b) => eventTimestamp(b) - eventTimestamp(a));
+      .filter(item => eventTimestamp(item) > now)
+      .sort((a, b) => eventTimestamp(b) - eventTimestamp(a))
 
     const pastEvents = items
-      .filter((item) => eventTimestamp(item) <= now)
-      .sort((a, b) => eventTimestamp(b) - eventTimestamp(a));
+      .filter(item => eventTimestamp(item) <= now)
+      .sort((a, b) => eventTimestamp(b) - eventTimestamp(a))
 
-    return { forthcomingEvents, pastEvents };
-  },
-);
+    return { forthcomingEvents, pastEvents }
+  }
+)
 
 if (!pageData.value) {
   throw createError({
     statusCode: 500,
-    statusMessage: "Failed to load events overview",
-  });
+    statusMessage: 'Failed to load events overview'
+  })
 }
 
-const { forthcomingEvents, pastEvents } = pageData.value;
+const { forthcomingEvents, pastEvents } = pageData.value
 </script>
+
 <template>
   <div class="bg-[#FCFCFA] py-6 sm:py-8 lg:py-12">
     <div class="mx-auto max-w-(--breakpoint-md) px-4 md:px-8">
@@ -65,7 +66,10 @@ const { forthcomingEvents, pastEvents } = pageData.value;
           >
             Forthcoming events
           </h2>
-          <div class="-my-6" v-if="forthcomingEvents.length > 0">
+          <div
+            v-if="forthcomingEvents.length > 0"
+            class="-my-6"
+          >
             <EventsTimelineItem
               v-for="event in forthcomingEvents"
               :key="event.id"
@@ -73,7 +77,9 @@ const { forthcomingEvents, pastEvents } = pageData.value;
             />
           </div>
           <div v-else>
-            <p class="text-center">No upcoming events.</p>
+            <p class="text-center">
+              No upcoming events.
+            </p>
           </div>
         </div>
         <div class="mx-auto w-full max-w-3xl">

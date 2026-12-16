@@ -1,58 +1,48 @@
-import tailwindcss from "@tailwindcss/vite";
+// https://nuxt.com/docs/api/configuration/nuxt-config
+import { version } from './package.json'
 
 export default defineNuxtConfig({
+  modules: ['@nuxt/eslint', '@nuxt/ui', '@vueuse/nuxt'],
+
   ssr: true,
+
+  devtools: {
+    enabled: process.env.NODE_ENV === 'development'
+  },
 
   app: {
     head: {
-      charset: "utf-8",
-      viewport: "width=device-width, initial-scale=1",
-      title: "The Seven Sages of Rome",
+      charset: 'utf-8',
+      viewport: 'width=device-width, initial-scale=1',
+      title: 'The Seven Sages of Rome',
       htmlAttrs: {
-        lang: "en",
+        lang: 'en'
       },
-      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
-    },
-  },
-
-  vite: {
-    plugins: [tailwindcss() as any],
-  },
-
-  css: ["~/assets/css/main.css"],
-
-  ui: {
-    colors: {
-      primary: 'primary',
-      neutral: 'neutral'
+      link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }]
     }
   },
 
-  devtools: {
-    vscode: {},
-  },
+  css: ['~/assets/css/main.css'],
 
   colorMode: {
-    preference: "light",
+    preference: 'light'
   },
-
-  modules: [
-    "@vueuse/nuxt",
-    "@pinia/nuxt",
-    "@nuxtjs/color-mode",
-    "@nuxt/test-utils/module",
-    "@nuxt/devtools",
-    "@nuxt/fonts",
-    "@nuxt/icon",
-    "@nuxt/ui",
-  ],
 
   runtimeConfig: {
     public: {
-      directusUrl:
-        process.env.NUXT_PUBLIC_DIRECTUS_URL || process.env.NUXT_CMS_URL || "",
-    },
+      appVersion: process.env.NUXT_PUBLIC_APP_VERSION || version,
+      directusUrl: process.env.NUXT_PUBLIC_DIRECTUS_URL || process.env.NUXT_CMS_URL || ''
+    }
   },
 
-  compatibilityDate: "2024-07-23",
-});
+  compatibilityDate: '2025-01-15',
+
+  eslint: {
+    config: {
+      stylistic: {
+        commaDangle: 'never',
+        braceStyle: '1tbs'
+      }
+    }
+  }
+})

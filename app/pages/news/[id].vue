@@ -1,47 +1,47 @@
 <script setup lang="ts">
-import { readItem, readUser } from "@directus/sdk";
+import { readItem, readUser } from '@directus/sdk'
 
-const router = useRoute();
-const { $directus } = useNuxtApp();
+const router = useRoute()
+const { $directus } = useNuxtApp()
 const newsId = Array.isArray(router.params.id)
   ? router.params.id[0]
-  : router.params.id;
+  : router.params.id
 
 if (!newsId) {
-  throw createError({ statusCode: 404, statusMessage: "News not found" });
+  throw createError({ statusCode: 404, statusMessage: 'News not found' })
 }
 
 interface INews {
-  id?: string;
-  Title: string;
-  Abstract: string;
-  Content: string;
-  date_created: string;
-  date_updated: string;
-  user_created: string;
-  user_updated: string;
+  id?: string
+  Title: string
+  Abstract: string
+  Content: string
+  date_created: string
+  date_updated: string
+  user_created: string
+  user_updated: string
 }
 
 const { data: pageData } = await useAsyncData(
   `page:news:${newsId}`,
   async () => {
-    const news = (await $directus.request(readItem("News", newsId))) as INews;
-    const authorName = await $directus.request(readUser(news.user_created));
+    const news = (await $directus.request(readItem('News', newsId))) as INews
+    const authorName = await $directus.request(readUser(news.user_created))
 
-    return { news, authorName };
-  },
-);
+    return { news, authorName }
+  }
+)
 
 if (!pageData.value) {
   throw createError({
     statusCode: 500,
-    statusMessage: "Failed to load news article",
-  });
+    statusMessage: 'Failed to load news article'
+  })
 }
 
-const { news, authorName } = pageData.value;
+const { news, authorName } = pageData.value
 
-const formattedDateCreated = useDateFormat(news.date_created, "DD.MM.YYYY");
+const formattedDateCreated = useDateFormat(news.date_created, 'DD.MM.YYYY')
 </script>
 
 <template>
@@ -80,12 +80,13 @@ const formattedDateCreated = useDateFormat(news.date_created, "DD.MM.YYYY");
           <div
             class="rich-text prose mb-6 text-justify text-primary-900 sm:text-lg md:mb-8"
             v-html="news.Content"
-          ></div>
+          />
         </article>
       </div>
     </div>
   </div>
 </template>
+
 <style scoped>
 :deep(img) {
   margin-top: 1rem;

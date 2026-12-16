@@ -1,21 +1,24 @@
 <script setup lang="ts">
-const { getAssetUrl: img } = useDirectusAssetUrl();
+const { getAssetUrl: img } = useDirectusAssetUrl()
 interface Funding {
-  id?: string;
-  Header: string;
-  UKRI_light: string;
-  UKRI_dark: string;
-  DFG_light: string;
-  DFG_dark: string;
+  id?: string
+  Header: string
+  UKRI_light: string
+  UKRI_dark: string
+  DFG_light: string
+  DFG_dark: string
 }
 
 defineProps<{
-  item?: Funding | null;
-}>();
+  item?: Funding | null
+}>()
 </script>
 
 <template>
-  <div v-if="item" class="bg-[#FCFCFA] py-6 sm:py-8 lg:py-12">
+  <div
+    v-if="item"
+    class="bg-[#FCFCFA] py-6 sm:py-8 lg:py-12"
+  >
     <div class="px-4 md:px-8">
       <h1
         class="font-prata mb-4 text-center text-2xl font-bold text-primary-900 md:mb-8 lg:text-3xl"
@@ -31,7 +34,7 @@ defineProps<{
               img(item.UKRI_light, { format: 'webp', quality: 40 }) ?? undefined
             "
             alt="UKRI logo"
-          />
+          >
         </div>
         <div class="flex justify-center text-primary-800">
           <img
@@ -39,7 +42,7 @@ defineProps<{
               img(item.DFG_light, { format: 'webp', quality: 40 }) ?? undefined
             "
             alt="DFG logo"
-          />
+          >
         </div>
       </div>
     </div>

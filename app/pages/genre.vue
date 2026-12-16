@@ -1,27 +1,28 @@
 <script setup lang="ts">
-import { readSingleton } from "@directus/sdk";
+import { readSingleton } from '@directus/sdk'
 
-const { $directus } = useNuxtApp();
+const { $directus } = useNuxtApp()
 interface IGenre {
-  id?: string;
-  Content: string;
-  Heading: string;
+  id?: string
+  Content: string
+  Heading: string
 }
 
 const { data: genreData } = await useAsyncData(
-  "page:genre",
-  () => $directus.request(readSingleton("Genre")) as Promise<IGenre>,
-);
+  'page:genre',
+  () => $directus.request(readSingleton('Genre')) as Promise<IGenre>
+)
 
 if (!genreData.value) {
   throw createError({
     statusCode: 500,
-    statusMessage: "Failed to load genre page",
-  });
+    statusMessage: 'Failed to load genre page'
+  })
 }
 
-const genre = genreData.value;
+const genre = genreData.value
 </script>
+
 <template>
   <div class="bg-[#FCFCFA] py-6 sm:py-8 lg:py-12">
     <div class="mx-auto max-w-(--breakpoint-md) px-4 md:px-8">
@@ -33,7 +34,7 @@ const genre = genreData.value;
       <div
         class="rich-text mb-6 text-justify text-primary-900 sm:text-lg md:mb-8"
         v-html="genre.Content"
-      ></div>
+      />
     </div>
   </div>
 </template>

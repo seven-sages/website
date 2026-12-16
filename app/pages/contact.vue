@@ -11,7 +11,10 @@
         For press and urgent matters, contact us through our individual
         university email addresses or Twitter accounts for a speedy response.
         You can find our profiles
-        <NuxtLink class="text-[var(--color-link)]" to="/team">here</NuxtLink>.
+        <NuxtLink
+          class="text-[var(--color-link)]"
+          to="/team"
+        >here</NuxtLink>.
       </p>
       <p class="mb-6 text-primary-800 sm:text-lg md:mb-8">
         For all other enquiries, please complete the form below. We would love

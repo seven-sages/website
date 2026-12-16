@@ -1,16 +1,22 @@
 <script setup lang="ts">
-const drawer = ref();
+const drawer = ref()
 
 function toggleDrawer() {
-  drawer.value.toggle(true);
+  drawer.value.toggle(true)
 }
 </script>
 
 <template>
   <main>
     <LayoutMobileNavbar ref="drawer" />
-    <LayoutNavbar index @toggleDrawer="toggleDrawer" />
-    <div ref="main" class="bg-[#FCFCFA]">
+    <LayoutNavbar
+      index
+      @toggle-drawer="toggleDrawer"
+    />
+    <div
+      ref="main"
+      class="bg-[#FCFCFA]"
+    >
       <slot />
     </div>
     <LayoutFooter />

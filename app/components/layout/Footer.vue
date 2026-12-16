@@ -10,13 +10,11 @@
           <NuxtLink
             to="/imprint"
             class="text-primary-900 transition duration-100 hover:text-primary-900 active:text-primary-900"
-            >Imprint</NuxtLink
-          >
+          >Imprint</NuxtLink>
           <NuxtLink
             to="/contact"
             class="text-primary-900 transition duration-100 hover:text-primary-900 active:text-primary-900"
-            >Contact</NuxtLink
-          >
+          >Contact</NuxtLink>
         </nav>
         <div class="flex gap-4">
           <NuxtLink
@@ -46,4 +44,5 @@
     </footer>
   </div>
 </template>
+
 <script setup lang="ts"></script>
