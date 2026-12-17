@@ -33,7 +33,7 @@ useHead({ title: 'Team – The Seven Sages of Rome' })
         v-if="team.formerMembers.length || team.formerBoard.length"
         class="space-y-[clamp(2rem,3vw,3.5rem)]"
       >
-        <h2 class="text-[clamp(1.6rem,2.7vw,3rem)] leading-none font-medium tracking-[-0.04em]">
+        <h2 class="text-[clamp(1.6rem,2.7vw,3rem)] leading-none font-normal tracking-[-0.04em]">
           {{ team.titles.former }}
         </h2>
         <TeamGrid

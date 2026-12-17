@@ -8,7 +8,7 @@ defineProps<{
 
 <template>
   <section v-if="students.length">
-    <h2 class="mb-4 text-[clamp(1.6rem,2.7vw,3rem)] leading-none font-medium tracking-[-0.04em]">
+    <h2 class="mb-4 text-[clamp(1.6rem,2.7vw,3rem)] leading-none font-normal tracking-[-0.04em]">
       Student Assistants
     </h2>
     <ul class="divide-y divide-primary-200 border-t border-primary-900">

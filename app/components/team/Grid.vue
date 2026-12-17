@@ -15,7 +15,7 @@ defineProps<{
       :is="small ? 'h3' : 'h2'"
       :class="small
         ? 'mb-3 text-[clamp(1.15rem,1.6vw,1.75rem)] leading-tight font-medium tracking-[-0.03em]'
-        : 'mb-4 text-[clamp(1.6rem,2.7vw,3rem)] leading-none font-medium tracking-[-0.04em]'"
+        : 'mb-4 text-[clamp(1.6rem,2.7vw,3rem)] leading-none font-normal tracking-[-0.04em]'"
     >
       {{ title }}
     </component>
