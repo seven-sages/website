@@ -47,7 +47,7 @@ const { height } = useWindowSize()
             {{ plainText(hero.Header) }}
           </h1>
           <span
-            class="max-w-10/12 self-center text-center text-[1.3rem] leading-none font-semibold text-white md:max-w-8/12 md:text-[1.8rem]"
+            class="max-w-10/12 self-center text-center text-[1.3rem] leading-tight font-normal text-white md:max-w-8/12 md:text-[1.8rem] lg:max-w-[43ch]"
             v-html="hero.Tagline"
           />
         </div>
