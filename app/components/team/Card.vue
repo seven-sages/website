@@ -31,7 +31,7 @@ const portrait = computed(() => img(props.person.Image, { width: 800, format: 'w
       <span
         v-else
         aria-hidden="true"
-        class="font-prata text-[clamp(2rem,4vw,4rem)] text-primary-700"
+        class="text-[clamp(2rem,4vw,4rem)] text-primary-700"
       >{{ personInitials(person.Name) }}</span>
     </div>
     <div class="pt-3">

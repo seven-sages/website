@@ -42,7 +42,6 @@
     --color-strand-4: #E3ECE8;
 
     --font-sans: "Inter", sans-serif;
-    --font-serif: "Prata", serif;
 }
 
 /* Grows all rem-sized text and spacing with the viewport on wide screens:
@@ -75,15 +74,6 @@ body {
 div {
     font-family: "Inter", sans-serif;
     font-weight: normal;
-}
-
-#logo {
-  font-family: "Prata", 'serif';
-  line-height: 1.4rem;
-}
-
-.font-prata {
-    font-family: "Prata", 'serif';
 }
 
 .rich-text ul,

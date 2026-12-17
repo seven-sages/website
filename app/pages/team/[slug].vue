@@ -44,7 +44,7 @@ useSeoMeta({ description: person.Tagline ?? undefined })
 <template>
   <article class="mx-auto max-w-(--breakpoint-2xl) px-4 pt-4 pb-24 text-primary-900 md:px-8">
     <header>
-      <h1 class="font-prata mt-[clamp(1.5rem,3vw,3.5rem)] text-[clamp(2.75rem,6.5vw,7.5rem)] leading-[1.05] tracking-[-0.03em] text-balance">
+      <h1 class="mt-[clamp(1.5rem,3vw,3.5rem)] text-[clamp(2.75rem,6.5vw,7.5rem)] leading-[1.05] tracking-[-0.03em] text-balance">
         {{ person.Name }}
       </h1>
       <p
@@ -67,7 +67,7 @@ useSeoMeta({ description: person.Tagline ?? undefined })
         <span
           v-else
           aria-hidden="true"
-          class="font-prata text-[clamp(4rem,10vw,9rem)] text-primary-700"
+          class="text-[clamp(4rem,10vw,9rem)] text-primary-700"
         >{{ personInitials(person.Name) }}</span>
       </figure>
 

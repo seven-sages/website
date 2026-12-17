@@ -2,7 +2,7 @@
   <div class="bg-[#FCFCFA] py-6 sm:py-8 lg:py-12">
     <div class="mx-auto max-w-(--breakpoint-md) px-4 md:px-8">
       <h1
-        class="font-prata mb-4 text-center text-2xl font-bold text-primary-900 sm:text-3xl md:mb-6"
+        class="mb-4 text-center text-2xl font-bold text-primary-900 sm:text-3xl md:mb-6"
       >
         Contact
       </h1>
