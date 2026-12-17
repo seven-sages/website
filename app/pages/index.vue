@@ -142,6 +142,30 @@ if (!pageData.value) {
 
 const { hero, strandPage, strands } = pageData.value
 
+const site = useSiteConfig()
+const { getAssetUrl } = useDirectusAssetUrl()
+// The hero image, cropped to the 1200×630 that social cards show. Without
+// one, the default image in public/og-image.png stays.
+const heroImage = hero?.Image
+const socialImage = heroImage
+  ? getAssetUrl(heroImage.id, { width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })
+  : null
+
+useSeoMeta({
+  title: site.name,
+  titleTemplate: '%s',
+  description: metaDescription(hero?.Tagline) ?? site.description,
+  ...(socialImage && {
+    ogImage: {
+      url: socialImage,
+      width: 1200,
+      height: 630,
+      type: 'image/jpeg',
+      alt: heroImage?.title || plainText(heroImage?.description) || site.name
+    }
+  })
+})
+
 definePageMeta({
   layout: 'landing-page'
 })

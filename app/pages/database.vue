@@ -22,6 +22,11 @@ if (!databaseData.value) {
 
 const database = databaseData.value
 const content = cleanRichText(database.Content)
+
+useSeoMeta({
+  title: database.Heading,
+  description: 'A database of the manuscript and print transmission of The Seven Sages of Rome, with its witnesses in many languages and its versions and sub-versions.'
+})
 </script>
 
 <template>

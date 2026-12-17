@@ -1,3 +1,10 @@
+<script setup lang="ts">
+useSeoMeta({
+  title: 'Contact',
+  description: 'Get in touch with The Seven Sages of Rome project. We welcome researchers, creatives, artists, writers and anyone interested in the story cycle.'
+})
+</script>
+
 <template>
   <div class="bg-[#FCFCFA] py-[clamp(3rem,6vw,8rem)]">
     <div class="mx-auto max-w-(--breakpoint-md) px-4 md:px-8">

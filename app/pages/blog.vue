@@ -1,12 +1,20 @@
+<script setup lang="ts">
+// Not indexed while it shows sample posts; see routeRules in nuxt.config.ts.
+useSeoMeta({
+  title: 'Blog',
+  description: 'News and articles from The Seven Sages of Rome project.'
+})
+</script>
+
 <template>
   <div class="bg-[#FCFCFA] py-[clamp(3rem,6vw,8rem)]">
     <div class="mx-auto max-w-(--breakpoint-2xl) px-4 md:px-8">
       <div class="mb-10 md:mb-16">
-        <h2
+        <h1
           class="mb-4 text-center text-2xl font-bold text-primary-900 md:mb-6 lg:text-3xl"
         >
           Blog
-        </h2>
+        </h1>
       </div>
 
       <div

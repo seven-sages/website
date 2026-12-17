@@ -10,7 +10,10 @@ if (!data.value) {
 
 const team = data.value
 
-useHead({ title: 'Team – The Seven Sages of Rome' })
+useSeoMeta({
+  title: 'Team',
+  description: 'The researchers, advisory board and student assistants of The Seven Sages of Rome project.'
+})
 </script>
 
 <template>

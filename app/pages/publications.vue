@@ -107,7 +107,10 @@ const visiblePublications = computed(() => {
   })
 })
 
-useHead({ title: 'Publications – The Seven Sages of Rome' })
+useSeoMeta({
+  title: 'Publications',
+  description: 'Publications and research materials on The Seven Sages of Rome, listed by type and year.'
+})
 </script>
 
 <template>

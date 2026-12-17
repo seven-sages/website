@@ -22,6 +22,11 @@ if (!imprintData.value) {
 
 const imprint = imprintData.value
 const content = cleanRichText(imprint.Content)
+
+useSeoMeta({
+  title: imprint.Heading,
+  description: 'Legal notice for The Seven Sages of Rome project website, provided by Freie Universität Berlin.'
+})
 </script>
 
 <template>

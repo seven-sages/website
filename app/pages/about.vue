@@ -27,6 +27,11 @@ if (!sections.value) {
     statusMessage: 'Failed to load about page'
   })
 }
+
+useSeoMeta({
+  title: 'About',
+  description: 'How The Seven Sages of Rome treats gender as a spectrum, and what this multilingual, transcultural story cycle shows about premodern literary history.'
+})
 </script>
 
 <template>

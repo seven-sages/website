@@ -37,8 +37,41 @@ if (person.Twitter_Account) {
   links.push({ label: 'X / Twitter', href: person.Twitter_Account, display: linkDisplay(person.Twitter_Account), external: true })
 }
 
-useHead({ title: `${person.Name} – The Seven Sages of Rome` })
-useSeoMeta({ description: person.Tagline ?? undefined })
+const description = metaDescription(
+  [person.Tagline && `${person.Name}, ${person.Tagline}.`, person.Description].filter(Boolean).join(' ')
+)
+// A wide crop of a portrait cuts through the face, so the card shows a
+// square one instead of the default wide image.
+const socialImage = img(person.Image, { width: 800, height: 800, fit: 'cover', format: 'jpg', quality: 80 })
+
+useSeoMeta({
+  title: person.Name,
+  description,
+  ogType: 'profile',
+  ...(socialImage && {
+    ogImage: { url: socialImage, width: 800, height: 800, type: 'image/jpeg', alt: person.Name },
+    twitterCard: 'summary'
+  })
+})
+
+const site = useSiteConfig()
+
+useSchemaOrg([
+  definePerson({
+    '@id': `#/schema/person/${person.slug}`,
+    'name': person.Name,
+    'description': plainText(person.Description) || undefined,
+    'jobTitle': person.Tagline || undefined,
+    'image': portrait ?? undefined,
+    'sameAs': person.Twitter_Account ? [person.Twitter_Account] : undefined,
+    // The site's Organization node, set as schemaOrg.identity in nuxt.config.ts.
+    'memberOf': { '@id': `${site.url}/#identity` }
+  }),
+  defineWebPage({
+    '@type': 'ProfilePage',
+    'mainEntity': { '@id': `#/schema/person/${person.slug}` }
+  })
+])
 </script>
 
 <template>
