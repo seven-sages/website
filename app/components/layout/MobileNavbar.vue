@@ -21,10 +21,10 @@ defineExpose({
     v-model:open="visible"
     direction="left"
     :handle="false"
-    :ui="{ content: 'w-full max-w-none rounded-none h-full p-0' }"
+    :ui="{ content: 'w-full max-w-none rounded-none h-full p-0 bg-[#FCFCFA]' }"
   >
     <template #content>
-      <div class="flex h-full flex-col">
+      <div class="flex h-full w-full flex-col">
         <div class="flex shrink-0 items-center justify-between px-6 pt-4">
           <span class="inline-flex min-w-0 items-center gap-2">
             <NuxtLink
