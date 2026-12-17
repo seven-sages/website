@@ -21,10 +21,10 @@ defineExpose({
     v-model:open="visible"
     direction="left"
     :handle="false"
-    :ui="{ content: 'w-full max-w-none rounded-none h-full p-0' }"
+    :ui="{ content: 'w-full max-w-none rounded-none h-full p-0 bg-[#FCFCFA]' }"
   >
     <template #content>
-      <div class="flex h-full flex-col">
+      <div class="flex h-full w-full flex-col">
         <div class="flex shrink-0 items-center justify-between px-6 pt-4">
           <span class="inline-flex min-w-0 items-center gap-2">
             <NuxtLink
@@ -59,10 +59,12 @@ defineExpose({
                 >
                   <NuxtLink
                     :to="link.link"
+                    :target="link.external ? '_blank' : undefined"
                     class="group lg:text-8 xl flex items-center rounded-lg p-2 text-5xl text-primary-900 hover:bg-gray-100 md:text-6xl"
                     @click="visible = false"
                   >
                     {{ link.name }}
+                    <BaseExternalMark v-if="link.external" />
                   </NuxtLink>
                 </li>
               </ul>

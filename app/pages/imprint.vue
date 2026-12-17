@@ -21,21 +21,25 @@ if (!imprintData.value) {
 }
 
 const imprint = imprintData.value
+const content = cleanRichText(imprint.Content)
+
+useSeoMeta({
+  title: imprint.Heading,
+  description: 'Legal notice for The Seven Sages of Rome project website, provided by Freie Universität Berlin.'
+})
 </script>
 
 <template>
-  <div class="bg-[#FCFCFA] py-6 sm:py-8 lg:py-12">
-    <div class="mx-auto max-w-(--breakpoint-md) px-4 md:px-8">
-      <h1
-        class="font-prata mb-4 text-center text-2xl font-bold text-primary-900 sm:text-3xl md:mb-6"
-      >
-        {{ imprint.Heading }}
-      </h1>
+  <div class="mx-auto max-w-(--breakpoint-2xl) px-4 pt-4 pb-[clamp(6rem,10vw,12rem)] text-primary-900 md:px-8">
+    <h1 class="mt-[clamp(2.5rem,5vw,6rem)] mb-[clamp(2.5rem,4vw,5rem)] text-[clamp(2.75rem,5.3vw,6rem)] leading-[0.97] font-normal tracking-[-0.02em]">
+      {{ imprint.Heading }}
+    </h1>
 
+    <section class="grid grid-cols-1 border-t border-primary-900/20 py-[clamp(2.5rem,5vw,6rem)] md:grid-cols-12 md:gap-x-8">
       <div
-        class="rich-text mb-6 text-justify text-primary-900 sm:text-lg md:mb-8"
-        v-html="imprint.Content"
+        class="rich-text max-w-[65ch] leading-relaxed sm:text-lg md:col-span-7 md:col-start-5 [&_p+p]:mt-4"
+        v-html="content"
       />
-    </div>
+    </section>
   </div>
 </template>

@@ -4,86 +4,142 @@ const props = defineProps<{
   content?: string
   link?: string
   img?: string
+  caption?: string
   position: number
 }>()
 
-const imageColumnClasses = computed(() => {
-  return props.position % 2 === 0 ? 'order-1 md:order-1' : 'order-1 md:order-2'
-})
+// The image alternates sides strand by strand, and every two strands the text
+// switches between sitting beside the image and sitting under it.
+const beside = 'md:flex md:gap-x-[clamp(1.5rem,2.5vw,3rem)]'
+// `frame` places the image and its caption; `media` shapes the image itself.
+const besideFrame = 'md:w-[min(66%,calc((85svh-8rem)*1.5))] md:flex-none'
 
-const cardColumnClasses = computed(() => {
-  return props.position % 2 === 0 ? 'order-2 md:order-2' : 'order-2 md:order-1'
-})
+const layouts = {
+  besideLeft: {
+    row: beside,
+    frame: besideFrame,
+    media: 'md:aspect-3/2',
+    text: 'md:flex-1 md:justify-end'
+  },
+  besideRight: {
+    row: beside,
+    frame: `md:order-2 ${besideFrame}`,
+    media: 'md:aspect-3/2',
+    text: 'md:order-1 md:flex-1 md:items-end md:justify-center md:text-right'
+  },
+  belowLeft: {
+    row: '',
+    frame: 'md:me-[34%]',
+    media: 'md:aspect-2/1 md:max-h-[80svh]',
+    text: ''
+  },
+  belowRight: {
+    row: '',
+    frame: 'md:ms-[34%]',
+    media: 'md:aspect-2/1 md:max-h-[80svh]',
+    text: 'md:ms-[34%]'
+  }
+}
 
-const cardIsLeft = computed(() => {
-  return props.position % 2 !== 0
-})
+const external = computed(() => /^https?:\/\//i.test(props.link ?? ''))
 
-const cardTone = computed(() => {
-  const tones = [
-    'bg-strand-1',
-    'bg-strand-2',
-    'bg-strand-3',
-    'bg-strand-4'
-  ]
+const layout = computed(() => {
+  const left = props.position % 2 === 0
+  const below = Math.floor(props.position / 2) % 2 === 1
 
-  return tones[props.position % tones.length]
-})
+  if (below) {
+    return left ? layouts.belowLeft : layouts.belowRight
+  }
 
-const headerAlignmentClasses = computed(() => {
-  return cardIsLeft.value
-    ? 'md:self-end md:text-right'
-    : 'md:self-start md:text-left'
-})
-
-const moreAlignmentClasses = computed(() => {
-  return cardIsLeft.value ? 'md:self-start' : 'md:self-end'
+  return left ? layouts.besideLeft : layouts.besideRight
 })
 </script>
 
 <template>
-  <article class="grid grid-cols-1 gap-4 md:grid-cols-2">
-    <div :class="imageColumnClasses">
-      <div
-        class="halftone h-88 overflow-hidden rounded-lg md:h-full md:min-h-136"
+  <article
+    class="grid gap-[clamp(1rem,1.6vw,1.75rem)] text-primary-900"
+    :class="layout.row"
+  >
+    <figure
+      class="min-w-0"
+      :class="layout.frame"
+    >
+      <NuxtLink
+        :to="link"
+        :target="external ? '_blank' : undefined"
+        tabindex="-1"
+        aria-hidden="true"
+        data-cursor-open
+        class="halftone drift relative block aspect-4/3 overflow-hidden bg-primary-100"
+        :class="layout.media"
       >
         <img
           :src="img"
-          :alt="header"
-          class="h-full w-full object-cover object-center"
+          alt=""
+          loading="lazy"
+          class="block size-full object-cover"
         >
-      </div>
-    </div>
-    <div :class="cardColumnClasses">
-      <div
-        class="relative flex h-full min-h-88 flex-col rounded-lg p-6 md:min-h-136 md:p-10"
-        :class="cardTone"
+      </NuxtLink>
+      <figcaption
+        v-if="caption"
+        class="mt-3 text-sm whitespace-pre-line text-primary-800"
+        v-text="caption"
+      />
+    </figure>
+    <div
+      class="flex min-w-0 flex-col items-start gap-[clamp(1.25rem,2vw,2rem)]"
+      :class="layout.text"
+    >
+      <h3 class="max-w-[26ch] text-[clamp(1.75rem,3vw,3.5rem)] leading-[1.08] tracking-[-0.025em] text-balance">
+        {{ header }}
+      </h3>
+      <p class="max-w-[42ch] text-[clamp(1.15rem,1.6vw,2rem)] leading-[1.2] tracking-[-0.02em] text-pretty">
+        {{ content }}
+      </p>
+      <BaseUnderlineLink
+        v-if="link"
+        :to="link"
+        class="text-[clamp(1.05rem,1.3vw,1.6rem)]"
       >
-        <h2
-          class="z-10 text-3xl leading-tight text-primary-900 md:text-5xl"
-          :class="headerAlignmentClasses"
-        >
-          {{ header }}
-        </h2>
-        <p
-          class="pointer-events-none absolute top-1/2 left-1/2 w-[calc(100%-3rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 text-center text-base leading-relaxed text-primary-800 md:text-2xl"
-        >
-          {{ content }}
-        </p>
-        <NuxtLink
-          :to="link"
-          class="z-10 mt-auto self-end rounded-md border border-primary-900 px-5 py-2 text-sm text-primary-900 transition-colors hover:bg-primary-900 hover:text-neutral-50"
-          :class="moreAlignmentClasses"
-          type="button"
-        >
-          More
-        </NuxtLink>
-      </div>
+        {{ external ? 'Open' : 'More' }}
+      </BaseUnderlineLink>
     </div>
   </article>
 </template>
 
 <style scoped>
+/* The image drifts within its frame as the frame scrolls into view. */
+@supports (animation-timeline: view()) {
+  @media (width >= 768px) and (prefers-reduced-motion: no-preference) {
+    .drift {
+      --drift: 5svh;
+      view-timeline: --strand-drift;
+    }
+
+    .drift > img {
+      position: absolute;
+      top: calc(-1 * var(--drift));
+      left: 0;
+      width: 100%;
+      max-width: none;
+      height: calc(100% + 2 * var(--drift));
+      animation: drift linear both;
+      animation-timeline: --strand-drift;
+      animation-range: entry;
+    }
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: 0 calc(-1 * var(--drift));
+  }
+
+  to {
+    translate: 0 var(--drift);
+  }
+}
+
 .halftone {
   position: relative;
   isolation: isolate;

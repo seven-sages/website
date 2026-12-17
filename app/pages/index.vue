@@ -7,7 +7,11 @@ interface HeroData {
   id?: string | number
   Header: string
   Tagline: string
-  Image: string
+  Image: {
+    id: string
+    title: string | null
+    description: string | null
+  } | null
 }
 
 interface StrandsPage {
@@ -22,39 +26,10 @@ interface Strand {
   Header: string
   Content: string
   Link: string
-  Image: string
-}
-
-interface FundingData {
-  id?: string
-  Header: string
-  UKRI_light: string
-  UKRI_dark: string
-  DFG_light: string
-  DFG_dark: string
-}
-
-interface NewsItem {
-  id: number | string
-  Title: string
-  Abstract: string
-  Abstract_Image: string
-  date_created: string
-}
-
-interface EventItem {
-  id?: string | number
-  Name: string
-  Day: string
-  Month: string
-  Year: string
-  Link: string
-  Location: string
-  Content?: string
-}
-
-function eventTimestamp(item: EventItem) {
-  return new Date(Number(item.Year), useMonthStringToNumber(item.Month)).getTime()
+  Image: {
+    id: string
+    description: string | null
+  } | null
 }
 
 async function requestWithRetry<T>(run: () => Promise<T>, label: string): Promise<T> {
@@ -98,47 +73,16 @@ async function requestSection<T>(label: string, run: () => Promise<T>, fallback:
 
 const { data: pageData } = await useAsyncData('page:index', async () => {
   try {
-    const [hero, strandPage, funding] = await Promise.all([
+    const [hero, strandPage] = await Promise.all([
       requestSection(
         'Hero',
-        () => $directus.request(readSingleton('Hero', { fields: ['id', 'Header', 'Tagline', 'Image'] })) as Promise<HeroData>,
+        () => $directus.request(readSingleton('Hero', { fields: ['id', 'Header', 'Tagline', 'Image.id', 'Image.title', 'Image.description'] })) as Promise<HeroData>,
         null as HeroData | null
       ),
       requestSection(
         'Strands',
         () => $directus.request(readSingleton('Strands', { fields: ['id', 'Header', 'Tagline', 'Strands'] })) as Promise<StrandsPage>,
         { id: undefined, Header: fallbackStrandsPage.Header, Tagline: fallbackStrandsPage.Tagline, Strands: [] } as StrandsPage
-      ),
-      requestSection(
-        'Funding',
-        () => $directus.request(readSingleton('Funding', { fields: ['id', 'Header', 'UKRI_light', 'UKRI_dark', 'DFG_light', 'DFG_dark'] })) as Promise<FundingData>,
-        null as FundingData | null
-      )
-    ])
-
-    const [newsItems, events] = await Promise.all([
-      requestSection(
-        'News',
-        () =>
-          $directus.request(
-            readItems('News', {
-              limit: 9,
-              sort: ['-date_created'],
-              fields: ['id', 'Title', 'Abstract', 'Abstract_Image', 'date_created'],
-              filter: { status: { _eq: 'published' } }
-            })
-          ) as Promise<NewsItem[]>,
-        []
-      ),
-      requestSection(
-        'Event',
-        () =>
-          $directus.request(
-            readItems('Event', {
-              fields: ['id', 'Name', 'Day', 'Month', 'Year', 'Link', 'Location', 'Content']
-            })
-          ) as Promise<EventItem[]>,
-        []
       )
     ])
 
@@ -151,7 +95,7 @@ const { data: pageData } = await useAsyncData('page:index', async () => {
         () =>
           $directus.request(
             readItems('Strand', {
-              fields: ['id', 'Header', 'Content', 'Link', 'Image'],
+              fields: ['id', 'Header', 'Content', 'Link', 'Image.id', 'Image.description'],
               filter: {
                 id: {
                   _in: strandIds
@@ -171,23 +115,13 @@ const { data: pageData } = await useAsyncData('page:index', async () => {
         .filter((strand): strand is Strand => Boolean(strand))
     }
 
-    const latestNews = [...newsItems]
-
-    const now = Date.now()
-    const forthcomingEvents = [...events]
-      .filter(event => eventTimestamp(event) > now)
-      .sort((a, b) => eventTimestamp(b) - eventTimestamp(a))
-
     return {
       hero,
       strandPage: {
         Header: strandPage.Header || fallbackStrandsPage.Header,
         Tagline: strandPage.Tagline || fallbackStrandsPage.Tagline
       },
-      strands,
-      latestNews,
-      forthcomingEvents,
-      funding
+      strands
     }
   } catch (error) {
     if (import.meta.server) {
@@ -197,10 +131,7 @@ const { data: pageData } = await useAsyncData('page:index', async () => {
     return {
       hero: null,
       strandPage: fallbackStrandsPage,
-      strands: [] as Strand[],
-      latestNews: [] as NewsItem[],
-      forthcomingEvents: [] as EventItem[],
-      funding: null as FundingData | null
+      strands: [] as Strand[]
     }
   }
 })
@@ -209,7 +140,31 @@ if (!pageData.value) {
   throw createError({ statusCode: 500, statusMessage: 'Failed to load homepage content' })
 }
 
-const { hero, strandPage, strands, latestNews, forthcomingEvents, funding } = pageData.value
+const { hero, strandPage, strands } = pageData.value
+
+const site = useSiteConfig()
+const { getAssetUrl } = useDirectusAssetUrl()
+// The hero image, cropped to the 1200×630 that social cards show. Without
+// one, the default image in public/og-image.png stays.
+const heroImage = hero?.Image
+const socialImage = heroImage
+  ? getAssetUrl(heroImage.id, { width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })
+  : null
+
+useSeoMeta({
+  title: site.name,
+  titleTemplate: '%s',
+  description: metaDescription(hero?.Tagline) ?? site.description,
+  ...(socialImage && {
+    ogImage: {
+      url: socialImage,
+      width: 1200,
+      height: 630,
+      type: 'image/jpeg',
+      alt: heroImage?.title || plainText(heroImage?.description) || site.name
+    }
+  })
+})
 
 definePageMeta({
   layout: 'landing-page'
@@ -217,14 +172,11 @@ definePageMeta({
 </script>
 
 <template>
-  <div class="grid grid-cols-1 justify-center gap-y-24">
+  <div class="grid grid-cols-1 justify-center gap-y-[clamp(4rem,7vw,9rem)]">
     <HomeHero :hero="hero" />
     <HomeStrands
       :strand-page="strandPage"
       :strands="strands"
     />
-    <HomeLatestNews :items="latestNews" />
-    <HomeForthcomingEvents :events="forthcomingEvents" />
-    <HomeFunding :item="funding" />
   </div>
 </template>

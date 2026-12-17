@@ -34,6 +34,7 @@
     --color-text-secondary: var(--color-primary-800);
     --color-link: #1D4ED8;
     --color-accent: var(--color-primary-800);
+    --color-footer: #EBE8E0;
 
     --color-strand-1: #EFECDF;
     --color-strand-2: #E5EDE3;
@@ -41,7 +42,28 @@
     --color-strand-4: #E3ECE8;
 
     --font-sans: "Inter", sans-serif;
-    --font-serif: "Prata", serif;
+}
+
+/* Grows all rem-sized text and spacing with the viewport on wide screens:
+   16px up to ~1150px wide, ~18px at 1440px, 20px at 1920px, at most 22px. */
+html {
+    font-size: clamp(1rem, 0.6875rem + 0.46875vw, 1.375rem);
+    background-color: var(--color-footer);
+}
+
+/* The root background is what macOS rubber-band overscroll reveals: keep it the
+   page colour in the top half of the scroll range and the footer colour in the
+   bottom half. Pages too short to scroll fall back to the footer colour. */
+@supports (animation-timeline: scroll()) {
+    html {
+        animation: overscroll-background linear both;
+        animation-timeline: scroll(root);
+    }
+}
+
+@keyframes overscroll-background {
+    0%, 49.99% { background-color: var(--color-bg); }
+    50%, 100% { background-color: var(--color-footer); }
 }
 
 body {
@@ -52,15 +74,6 @@ body {
 div {
     font-family: "Inter", sans-serif;
     font-weight: normal;
-}
-
-#logo {
-  font-family: "Prata", 'serif';
-  line-height: 1.4rem;
-}
-
-.font-prata {
-    font-family: "Prata", 'serif';
 }
 
 .rich-text ul,
@@ -94,4 +107,20 @@ div {
 
 .router-link-active {
   font-weight: 700;
+}
+
+/* Content waiting to scroll into view; see plugins/scroll-reveal.client.ts. */
+html.has-scroll-reveal [data-scroll-reveal-observed="true"]:not([data-scroll-revealed="true"]) {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-scroll-reveal-observed] {
+        opacity: 1 !important;
+    }
+}
+
+/* See components/layout/CursorRing.vue. */
+html.has-cursor-ring :is([data-cursor-open], [data-cursor-open] *) {
+    cursor: none;
 }

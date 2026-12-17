@@ -7,20 +7,17 @@ function toggleDrawer() {
 </script>
 
 <template>
-  <main>
+  <div>
     <LayoutMobileNavbar ref="drawer" />
-    <LayoutNavbar
-      :index="false"
-      @toggle-drawer="toggleDrawer"
-    />
-    <div
-      ref="main"
+    <LayoutNavbar @toggle-drawer="toggleDrawer" />
+    <main
+      id="main"
       class="min-h-[calc(100dvh-12rem)] bg-[#FCFCFA]"
     >
       <slot />
-    </div>
+    </main>
     <LayoutFooter />
-  </main>
+  </div>
 </template>
 
 <style></style>

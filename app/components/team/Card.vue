@@ -1,95 +1,52 @@
 <script setup lang="ts">
-defineProps<{
-  name?: string
-  title?: string
-  description?: string
-  image?: string
-  alt?: string
-  mail?: string
-  twitter?: string
+import type { ITeamMember } from '~/types/team'
+
+const props = defineProps<{
+  person: ITeamMember
+  /** Heading level of the name, one below the heading of its group. */
+  headingLevel?: 'h3' | 'h4'
 }>()
+
+const { getAssetUrl: img } = useDirectusAssetUrl()
+
+const portrait = computed(() => img(props.person.Image, { width: 800, format: 'webp', quality: 75 }))
 </script>
 
 <template>
-  <div>
-    <div
-      class="group mb-2 h-110 overflow-hidden rounded-xl bg-gray-100 shadow-lg perspective-[1000px]"
-    >
-      <div
-        class="relative h-full w-full rounded-xl shadow-xl transition-all duration-500 transform-3d group-hover:transform-[rotateY(180deg)]"
+  <article class="group relative min-w-0 text-primary-900">
+    <NuxtLink
+      :to="`/team/${person.slug}`"
+      :aria-label="person.Name"
+      class="absolute inset-0 z-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-900"
+    />
+    <div class="grid aspect-3/4 place-items-center overflow-hidden bg-primary-100">
+      <img
+        v-if="portrait"
+        :src="portrait"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class="aspect-3/4 w-full object-cover object-[50%_25%] transition-transform duration-500 ease-out group-focus-within:scale-[1.03] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       >
-        <div class="absolute inset-0">
-          <img
-            class="h-full w-full rounded-xl object-cover shadow-xl shadow-black/40"
-            :src="image"
-            :alt="alt"
-          >
-        </div>
-        <div
-          class="rounded-sxl absolute inset-0 h-full w-full bg-black/80 px-4 text-center text-slate-200 backface-hidden transform-[rotateY(180deg)]"
-        >
-          <div class="flex min-h-full flex-col items-center justify-center">
-            <p class="text-justify text-md leading-5">
-              {{ description }}
-            </p>
-          </div>
-        </div>
-      </div>
+      <span
+        v-else
+        aria-hidden="true"
+        class="text-[clamp(2rem,4vw,4rem)] text-primary-700"
+      >{{ personInitials(person.Name) }}</span>
     </div>
-    <div>
-      <div class="font-bold text-[var(--color-link)] md:text-lg">
-        {{ name }}
-      </div>
+    <div class="pt-3">
+      <component
+        :is="headingLevel ?? 'h3'"
+        class="text-[clamp(1rem,1.15vw,1.25rem)] leading-tight font-medium tracking-[-0.025em]"
+      >
+        {{ person.Name }}
+      </component>
       <p
-        class="mb-3 text-sm text-primary-800 md:mb-4 md:text-base"
+        v-if="person.Tagline"
+        class="mt-1 text-[clamp(0.9rem,1vw,1.05rem)] leading-tight tracking-[-0.015em] text-primary-800"
       >
-        {{ title }}
+        {{ person.Tagline }}
       </p>
-      <div class="flex">
-        <div class="flex gap-4">
-          <a
-            v-show="twitter"
-            :href="twitter"
-            target="_blank"
-            class="text-primary-800 transition duration-100 hover:text-[var(--color-link)] active:text-[var(--color-link)]"
-          >
-            <svg
-              class="h-5 w-5"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"
-              />
-            </svg>
-          </a>
-          <a
-            v-show="mail"
-            :href="`mailto:${mail}`"
-            target="_blank"
-            class="text-primary-800 transition duration-100 hover:text-[var(--color-link)] active:text-[var(--color-link)]"
-          >
-            <svg
-              class="h-5 w-5"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z"
-              />
-              <path
-                d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z"
-              />
-            </svg>
-          </a>
-        </div>
-      </div>
     </div>
-  </div>
+  </article>
 </template>
