@@ -41,6 +41,8 @@ const layouts = {
   }
 }
 
+const external = computed(() => /^https?:\/\//i.test(props.link ?? ''))
+
 const layout = computed(() => {
   const left = props.position % 2 === 0
   const below = Math.floor(props.position / 2) % 2 === 1
@@ -64,6 +66,7 @@ const layout = computed(() => {
     >
       <NuxtLink
         :to="link"
+        :target="external ? '_blank' : undefined"
         tabindex="-1"
         aria-hidden="true"
         data-cursor-open
@@ -98,7 +101,7 @@ const layout = computed(() => {
         :to="link"
         class="text-[clamp(1.05rem,1.3vw,1.6rem)]"
       >
-        More
+        {{ external ? 'Open' : 'More' }}
       </BaseUnderlineLink>
     </div>
   </article>

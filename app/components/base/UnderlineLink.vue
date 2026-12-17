@@ -15,6 +15,10 @@ const external = computed(() => /^https?:\/\//i.test(props.to))
     <span class="underline-link__content">
       <slot />
       <span aria-hidden="true">{{ external ? "↗" : "→" }}</span>
+      <span
+        v-if="external"
+        class="sr-only"
+      >(opens in a new tab)</span>
     </span>
   </NuxtLink>
 </template>
