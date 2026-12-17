@@ -1,65 +1,50 @@
 <script setup lang="ts">
-import { useWindowScroll } from '@vueuse/core'
-
 const { getAssetUrl: img } = useDirectusAssetUrl()
 
 interface HeroData {
   id?: string | number
   Header: string
   Tagline: string
-  Image: string
+  Image: {
+    id: string
+    title: string | null
+    description: string | null
+  } | null
 }
 
 defineProps<{
   hero?: HeroData | null
 }>()
-
-const { y } = useWindowScroll({ behavior: 'smooth' })
-const { height } = useWindowSize()
 </script>
 
 <template>
-  <div
+  <section
     v-if="hero"
-    class="group bg-[#FCFCFA] px-8 py-4"
+    class="bg-[#FCFCFA] px-8 pt-4 pb-2 text-primary-900"
   >
-    <section
-      class="relative flex h-[calc(100dvh-150px)] w-full shrink-0 items-center justify-center overflow-hidden rounded bg-gray-100 transition-transform duration-300"
-    >
-      <img
-        :src="img(hero.Image, { format: 'webp', quality: 40 }) ?? undefined"
-        loading="eager"
-        alt="The Seven Sages and the emperor’s son, with the rubric, Incipit liber septem philosophorum cuiusda[m] Imperatoris Romani, Italy, N. (Venice), 1440s, Add MS 15685, f. 83r"
-        class="absolute inset-0 h-full w-full object-cover object-center saturate-[.9] transition-transform duration-300 ease-in-out group-hover:scale-105"
-        :class="{ 'saturate-[.7]': y > 0 }"
-      >
-
+    <div class="grid grid-cols-1 gap-y-6 pt-[clamp(1.5rem,4vw,4.5rem)] pb-[clamp(2rem,4vw,4rem)] md:grid-cols-12 md:items-end md:gap-x-8">
       <div
-        class="absolute inset-0 bg-black opacity-70 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-75"
+        class="text-[clamp(2.75rem,6.5vw,7.5rem)] leading-[0.95] font-normal tracking-[-0.02em] text-balance md:col-span-7 [&_h1]:font-normal [&_h2]:font-normal"
+        v-html="hero.Header"
       />
+      <div
+        class="max-w-[44ch] leading-relaxed text-pretty text-primary-800 sm:text-xl md:col-span-5"
+        v-html="hero.Tagline"
+      />
+    </div>
 
-      <div class="relative flex h-full w-full items-center justify-center p-4">
-        <div class="flex flex-col items-center gap-3 text-center">
-          <span
-            class="relax font-prata max-w-4xl self-center text-center text-5xl leading-none font-semibold text-white max-[400px]:text-[1.8rem] md:text-[4rem] 2xl:max-w-full"
-            v-html="hero.Header"
-          />
-          <span
-            class="text-medium max-w-10/12 self-center text-center text-[1.3rem] leading-none font-semibold text-white md:max-w-8/12 md:text-[1.8rem]"
-            v-html="hero.Tagline"
-          />
-        </div>
-      </div>
-      <button
-        aria-label="scroll down"
-        class="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 animate-bounce duration-700"
-        @click="y = height"
+    <figure v-if="hero.Image">
+      <img
+        :src="img(hero.Image.id, { format: 'webp', quality: 60 }) ?? undefined"
+        loading="eager"
+        :alt="hero.Image.title ?? hero.Image.description ?? ''"
+        class="h-[clamp(18rem,58vh,46rem)] w-full object-cover object-center"
       >
-        <Icon
-          name="ph:caret-down-light"
-          class="size-8 text-white"
-        />
-      </button>
-    </section>
-  </div>
+      <figcaption
+        v-if="hero.Image.description"
+        class="mt-3 text-sm whitespace-pre-line text-primary-800"
+        v-text="hero.Image.description"
+      />
+    </figure>
+  </section>
 </template>

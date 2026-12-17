@@ -11,7 +11,10 @@ interface Strand {
   Header: string
   Content: string
   Link: string
-  Image: string
+  Image: {
+    id: string
+    description: string | null
+  } | null
 }
 
 defineProps<{
@@ -40,7 +43,8 @@ defineProps<{
         :content="strand.Content"
         :link="strand.Link"
         :position="index"
-        :img="img(strand.Image, { format: 'webp', quality: 80 }) ?? undefined"
+        :img="img(strand.Image?.id, { format: 'webp', quality: 80 }) ?? undefined"
+        :caption="strand.Image?.description ?? undefined"
       />
     </div>
   </section>

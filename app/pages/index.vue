@@ -7,7 +7,11 @@ interface HeroData {
   id?: string | number
   Header: string
   Tagline: string
-  Image: string
+  Image: {
+    id: string
+    title: string | null
+    description: string | null
+  } | null
 }
 
 interface StrandsPage {
@@ -22,7 +26,10 @@ interface Strand {
   Header: string
   Content: string
   Link: string
-  Image: string
+  Image: {
+    id: string
+    description: string | null
+  } | null
 }
 
 async function requestWithRetry<T>(run: () => Promise<T>, label: string): Promise<T> {
@@ -69,7 +76,7 @@ const { data: pageData } = await useAsyncData('page:index', async () => {
     const [hero, strandPage] = await Promise.all([
       requestSection(
         'Hero',
-        () => $directus.request(readSingleton('Hero', { fields: ['id', 'Header', 'Tagline', 'Image'] })) as Promise<HeroData>,
+        () => $directus.request(readSingleton('Hero', { fields: ['id', 'Header', 'Tagline', 'Image.id', 'Image.title', 'Image.description'] })) as Promise<HeroData>,
         null as HeroData | null
       ),
       requestSection(
@@ -88,7 +95,7 @@ const { data: pageData } = await useAsyncData('page:index', async () => {
         () =>
           $directus.request(
             readItems('Strand', {
-              fields: ['id', 'Header', 'Content', 'Link', 'Image'],
+              fields: ['id', 'Header', 'Content', 'Link', 'Image.id', 'Image.description'],
               filter: {
                 id: {
                   _in: strandIds

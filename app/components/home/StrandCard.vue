@@ -4,33 +4,39 @@ const props = defineProps<{
   content?: string
   link?: string
   img?: string
+  caption?: string
   position: number
 }>()
 
 // The image alternates sides strand by strand, and every two strands the text
 // switches between sitting beside the image and sitting under it.
 const beside = 'md:flex md:gap-x-[clamp(1.5rem,2.5vw,3rem)]'
-const besideMedia = 'md:aspect-3/2 md:w-[min(66%,calc((85svh-8rem)*1.5))] md:flex-none'
+// `frame` places the image and its caption; `media` shapes the image itself.
+const besideFrame = 'md:w-[min(66%,calc((85svh-8rem)*1.5))] md:flex-none'
 
 const layouts = {
   besideLeft: {
     row: beside,
-    media: besideMedia,
+    frame: besideFrame,
+    media: 'md:aspect-3/2',
     text: 'md:flex-1 md:justify-end'
   },
   besideRight: {
     row: beside,
-    media: `md:order-2 ${besideMedia}`,
+    frame: `md:order-2 ${besideFrame}`,
+    media: 'md:aspect-3/2',
     text: 'md:order-1 md:flex-1 md:items-end md:justify-center md:text-right'
   },
   belowLeft: {
     row: '',
-    media: 'md:me-[34%] md:aspect-2/1 md:max-h-[80svh]',
+    frame: 'md:me-[34%]',
+    media: 'md:aspect-2/1 md:max-h-[80svh]',
     text: ''
   },
   belowRight: {
     row: '',
-    media: 'md:ms-[34%] md:aspect-2/1 md:max-h-[80svh]',
+    frame: 'md:ms-[34%]',
+    media: 'md:aspect-2/1 md:max-h-[80svh]',
     text: 'md:ms-[34%]'
   }
 }
@@ -52,21 +58,31 @@ const layout = computed(() => {
     class="grid gap-[clamp(1rem,1.6vw,1.75rem)] text-primary-900"
     :class="layout.row"
   >
-    <NuxtLink
-      :to="link"
-      tabindex="-1"
-      aria-hidden="true"
-      data-cursor-open
-      class="halftone drift relative block aspect-4/3 min-w-0 overflow-hidden bg-primary-100"
-      :class="layout.media"
+    <figure
+      class="min-w-0"
+      :class="layout.frame"
     >
-      <img
-        :src="img"
-        alt=""
-        loading="lazy"
-        class="block size-full object-cover"
+      <NuxtLink
+        :to="link"
+        tabindex="-1"
+        aria-hidden="true"
+        data-cursor-open
+        class="halftone drift relative block aspect-4/3 overflow-hidden bg-primary-100"
+        :class="layout.media"
       >
-    </NuxtLink>
+        <img
+          :src="img"
+          alt=""
+          loading="lazy"
+          class="block size-full object-cover"
+        >
+      </NuxtLink>
+      <figcaption
+        v-if="caption"
+        class="mt-3 text-sm whitespace-pre-line text-primary-800"
+        v-text="caption"
+      />
+    </figure>
     <div
       class="flex min-w-0 flex-col items-start gap-[clamp(1.25rem,2vw,2rem)]"
       :class="layout.text"
