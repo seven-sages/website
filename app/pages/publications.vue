@@ -118,7 +118,7 @@ useHead({ title: 'Publications – The Seven Sages of Rome' })
 
     <p
       v-if="!publications.length"
-      class="text-neutral-600"
+      class="text-neutral-700"
     >
       No publications added yet.
     </p>
@@ -132,11 +132,10 @@ useHead({ title: 'Publications – The Seven Sages of Rome' })
           class="flex flex-wrap gap-2"
         >
           <button
-            v-for="(type, index) in types"
+            v-for="type in types"
             :key="type"
             type="button"
             class="tag"
-            :class="index % 2 ? 'rounded-none' : 'rounded-full'"
             :aria-pressed="selectedTypes.includes(type)"
             @click="toggleType(type)"
           >
@@ -146,7 +145,7 @@ useHead({ title: 'Publications – The Seven Sages of Rome' })
 
         <button
           type="button"
-          class="tag ml-auto rounded-full"
+          class="tag ml-auto"
           :aria-label="newestFirst ? 'Sorted newest first. Sort oldest first' : 'Sorted oldest first. Sort newest first'"
           @click="newestFirst = !newestFirst"
         >
@@ -174,7 +173,7 @@ useHead({ title: 'Publications – The Seven Sages of Rome' })
             class="publication grid grid-cols-1 gap-x-[clamp(2rem,5vw,7rem)] gap-y-2 py-[clamp(1.25rem,2vw,2.5rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,4fr)_auto]"
           >
             <p
-              class="flex gap-x-3 text-xs tracking-[0.06em] text-neutral-500 uppercase md:flex-col md:gap-y-1 md:pt-1"
+              class="flex gap-x-3 text-xs tracking-[0.06em] text-neutral-700 uppercase md:flex-col md:gap-y-1 md:pt-1"
               :class="{ 'max-md:hidden': !item.type && !item.year }"
             >
               <span v-if="item.type">{{ item.type }}</span>
@@ -184,7 +183,7 @@ useHead({ title: 'Publications – The Seven Sages of Rome' })
             <div class="max-w-[60rem]">
               <p
                 v-if="item.title && item.authors"
-                class="mb-2 text-sm text-neutral-500"
+                class="mb-2 text-sm text-neutral-700"
               >
                 {{ item.authors }}
               </p>
@@ -196,7 +195,7 @@ useHead({ title: 'Publications – The Seven Sages of Rome' })
               </h2>
               <p
                 v-if="item.title && item.details"
-                class="mt-3 leading-snug text-neutral-600"
+                class="mt-3 leading-snug text-neutral-800"
               >
                 {{ item.details }}
               </p>
@@ -223,7 +222,7 @@ useHead({ title: 'Publications – The Seven Sages of Rome' })
 
       <p
         v-if="!visiblePublications.length"
-        class="mt-6 text-neutral-600"
+        class="mt-6 text-neutral-700"
       >
         No publications of this type.
       </p>
@@ -234,14 +233,18 @@ useHead({ title: 'Publications – The Seven Sages of Rome' })
 <style scoped>
 .tag {
   border: 1px solid currentColor;
-  padding: 0.2em 0.75em;
+  border-radius: 0.3em;
+  padding: 0.25em 0.7em;
   font-size: 0.8125rem;
   line-height: 1.4;
-  transition: background-color 200ms ease-out;
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out;
 }
 
 .tag[aria-pressed="true"] {
-  background-color: var(--color-neutral-200);
+  background-color: var(--color-text);
+  color: var(--color-bg);
 }
 
 .tag:focus-visible {
@@ -287,7 +290,7 @@ a.publication:focus-visible .publication__title {
   }
 
   .tag[aria-pressed="true"]:hover {
-    background-color: var(--color-neutral-200);
+    background-color: var(--color-neutral-800);
   }
 
   a.publication:hover .publication__title {
