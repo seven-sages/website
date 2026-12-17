@@ -21,21 +21,26 @@ if (!databaseData.value) {
 }
 
 const database = databaseData.value
+
+// The CMS editor writes inline font sizes and alignment, and blank paragraphs
+// as spacers: drop them so the page's own type and spacing apply.
+const content = database.Content
+  .replace(/\sstyle="[^"]*"/g, '')
+  .replace(/<p>(?:\s|&nbsp;|<br\s*\/?>)*<\/p>/g, '')
 </script>
 
 <template>
-  <div class="bg-[#FCFCFA] py-6 sm:py-8 lg:py-12">
-    <div class="mx-auto max-w-(--breakpoint-md) px-4 md:px-8">
-      <h1
-        class="font-prata mb-4 text-center text-2xl font-bold text-primary-900 sm:text-3xl md:mb-6"
-      >
-        {{ database.Heading }}
-      </h1>
+  <div class="mx-auto max-w-(--breakpoint-2xl) px-4 pt-4 pb-[clamp(6rem,10vw,12rem)] text-primary-900 md:px-8">
+    <h1 class="mt-[clamp(2.5rem,5vw,6rem)] mb-[clamp(2.5rem,4vw,5rem)] text-[clamp(2.75rem,5.3vw,6rem)] leading-[0.97] font-normal tracking-[-0.02em]">
+      {{ database.Heading }}
+    </h1>
+
+    <section class="grid grid-cols-1 border-t border-primary-900/20 py-[clamp(2.5rem,5vw,6rem)] md:grid-cols-12 md:gap-x-8">
       <div
-        class="rich-text prose mb-6 text-justify text-primary-900 sm:text-lg md:mb-8"
-        v-html="database.Content"
+        class="rich-text max-w-[65ch] leading-relaxed sm:text-lg md:col-span-7 md:col-start-5 [&_p+p]:mt-4"
+        v-html="content"
       />
-    </div>
+    </section>
   </div>
 </template>
 
