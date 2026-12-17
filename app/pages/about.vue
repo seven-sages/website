@@ -30,27 +30,24 @@ if (!sections.value) {
 </script>
 
 <template>
-  <div class="bg-[#FCFCFA] py-6 sm:py-8 lg:py-12">
-    <div class="mx-auto max-w-(--breakpoint-md) px-4 md:px-8">
-      <h1
-        class="font-prata mb-8 text-center text-2xl font-bold text-primary-900 sm:text-3xl md:mb-12"
-      >
-        About
-      </h1>
-      <section
-        v-for="section in sections"
-        :id="section.anchor"
-        :key="section.anchor"
-        class="mb-10 scroll-mt-24 md:mb-14"
-      >
-        <h2 class="font-prata mb-4 text-xl font-bold text-primary-900 sm:text-2xl md:mb-6">
-          {{ section.Heading }}
-        </h2>
-        <div
-          class="rich-text text-justify text-primary-900 sm:text-lg"
-          v-html="section.Content"
-        />
-      </section>
-    </div>
+  <div class="mx-auto max-w-(--breakpoint-2xl) px-4 pt-4 pb-[clamp(6rem,10vw,12rem)] text-primary-900 md:px-8">
+    <h1 class="mt-[clamp(2.5rem,5vw,6rem)] mb-[clamp(2.5rem,4vw,5rem)] text-[clamp(2.75rem,5.3vw,6rem)] leading-[0.97] font-normal tracking-[-0.02em]">
+      About
+    </h1>
+
+    <section
+      v-for="section in sections"
+      :id="section.anchor"
+      :key="section.anchor"
+      class="grid scroll-mt-24 grid-cols-1 gap-y-6 border-t border-primary-900/20 py-[clamp(2.5rem,5vw,6rem)] md:grid-cols-12 md:gap-x-8"
+    >
+      <h2 class="text-[clamp(2.25rem,4vw,4.5rem)] leading-[1] font-normal tracking-[-0.03em] md:col-span-4">
+        {{ section.Heading }}
+      </h2>
+      <div
+        class="rich-text max-w-[65ch] leading-relaxed sm:text-lg md:col-span-7 md:col-start-5 [&_p+p]:mt-4"
+        v-html="section.Content"
+      />
+    </section>
   </div>
 </template>
