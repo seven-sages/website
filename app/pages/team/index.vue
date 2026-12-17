@@ -14,12 +14,12 @@ useHead({ title: 'Team – The Seven Sages of Rome' })
 </script>
 
 <template>
-  <div class="mx-auto max-w-(--breakpoint-2xl) px-4 pt-4 pb-24 text-primary-900 md:px-8">
-    <h1 class="mt-[clamp(1.5rem,3vw,3.5rem)] mb-[clamp(2rem,2.5vw,4rem)] text-[clamp(2.75rem,5.3vw,6rem)] leading-[0.97] font-normal tracking-[-0.02em]">
+  <div class="mx-auto max-w-(--breakpoint-2xl) px-4 pt-4 pb-[clamp(6rem,10vw,12rem)] text-primary-900 md:px-8">
+    <h1 class="mt-[clamp(2.5rem,5vw,6rem)] mb-[clamp(2rem,2.5vw,4rem)] text-[clamp(2.75rem,5.3vw,6rem)] leading-[0.97] font-normal tracking-[-0.02em]">
       Team
     </h1>
 
-    <div class="space-y-[clamp(3rem,5vw,6rem)]">
+    <div class="space-y-[clamp(4rem,7vw,9rem)]">
       <TeamGrid
         :title="team.titles.members"
         :people="team.members"
