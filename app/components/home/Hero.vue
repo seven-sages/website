@@ -34,12 +34,14 @@ defineProps<{
     </div>
 
     <figure v-if="hero.Image">
-      <img
-        :src="img(hero.Image.id, { format: 'webp', quality: 60 }) ?? undefined"
-        loading="eager"
-        :alt="hero.Image.title ?? hero.Image.description ?? ''"
-        class="h-[clamp(18rem,58vh,46rem)] w-full object-cover object-center"
-      >
+      <div class="parallax relative h-[clamp(18rem,58vh,46rem)] overflow-hidden bg-primary-100">
+        <img
+          :src="img(hero.Image.id, { format: 'webp', quality: 60 }) ?? undefined"
+          loading="eager"
+          :alt="hero.Image.title ?? hero.Image.description ?? ''"
+          class="size-full object-cover object-center"
+        >
+      </div>
       <figcaption
         v-if="hero.Image.description"
         class="mt-3 text-sm whitespace-pre-line text-primary-800"
@@ -48,3 +50,31 @@ defineProps<{
     </figure>
   </section>
 </template>
+
+<style scoped>
+/* The image moves down more slowly than the page as it scrolls away, so it
+   seems to sit further back than the text. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax {
+      --drift: 12svh;
+    }
+
+    .parallax > img {
+      position: absolute;
+      top: calc(-1 * var(--drift));
+      left: 0;
+      height: calc(100% + var(--drift));
+      animation: parallax linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+@keyframes parallax {
+  to {
+    translate: 0 var(--drift);
+  }
+}
+</style>
