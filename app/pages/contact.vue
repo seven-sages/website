@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#FCFCFA] py-6 sm:py-8 lg:py-12">
+  <div class="bg-[#FCFCFA] py-[clamp(3rem,6vw,8rem)]">
     <div class="mx-auto max-w-(--breakpoint-md) px-4 md:px-8">
       <h1
         class="mb-4 text-center text-2xl font-bold text-primary-900 sm:text-3xl md:mb-6"

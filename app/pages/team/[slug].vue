@@ -42,9 +42,9 @@ useSeoMeta({ description: person.Tagline ?? undefined })
 </script>
 
 <template>
-  <article class="mx-auto max-w-(--breakpoint-2xl) px-4 pt-4 pb-24 text-primary-900 md:px-8">
+  <article class="mx-auto max-w-(--breakpoint-2xl) px-4 pt-4 pb-[clamp(6rem,10vw,12rem)] text-primary-900 md:px-8">
     <header>
-      <h1 class="mt-[clamp(1.5rem,3vw,3.5rem)] text-[clamp(2.75rem,6.5vw,7.5rem)] leading-[1.05] tracking-[-0.03em] text-balance">
+      <h1 class="mt-[clamp(2.5rem,5vw,6rem)] text-[clamp(2.75rem,6.5vw,7.5rem)] leading-[1.05] tracking-[-0.03em] text-balance">
         {{ person.Name }}
       </h1>
       <p
