@@ -21,12 +21,7 @@ if (!databaseData.value) {
 }
 
 const database = databaseData.value
-
-// The CMS editor writes inline font sizes and alignment, and blank paragraphs
-// as spacers: drop them so the page's own type and spacing apply.
-const content = database.Content
-  .replace(/\sstyle="[^"]*"/g, '')
-  .replace(/<p>(?:\s|&nbsp;|<br\s*\/?>)*<\/p>/g, '')
+const content = cleanRichText(database.Content)
 </script>
 
 <template>
