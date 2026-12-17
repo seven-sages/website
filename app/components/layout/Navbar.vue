@@ -2,11 +2,6 @@
 import { navLinks } from '~/constants/navigation'
 
 const emit = defineEmits(['toggleDrawer'])
-
-// On the home page the hero logo flies into this spot; see components/home/Hero.vue.
-const route = useRoute()
-const heroLogoDocked = useState('hero-logo-docked', () => false)
-const hideLogo = computed(() => route.path === '/' && !heroLogoDocked.value)
 </script>
 
 <template>
@@ -21,11 +16,7 @@ const hideLogo = computed(() => route.path === '/' && !heroLogoDocked.value)
           class="items-center"
           aria-label="The Seven Sages of Rome"
         >
-          <LayoutProjectLogo
-            data-nav-logo
-            class="h-10 w-auto md:h-10"
-            :class="{ invisible: hideLogo }"
-          />
+          <LayoutProjectLogo class="h-10 w-auto md:h-10" />
         </NuxtLink>
 
         <button
@@ -57,11 +48,7 @@ const hideLogo = computed(() => route.path === '/' && !heroLogoDocked.value)
           class="items-center"
           aria-label="The Seven Sages of Rome"
         >
-          <LayoutProjectLogo
-            data-nav-logo
-            class="h-10 w-auto"
-            :class="{ invisible: hideLogo }"
-          />
+          <LayoutProjectLogo class="h-10 w-auto" />
         </NuxtLink>
 
         <nav class="flex items-center gap-5 md:gap-7 lg:gap-10">
