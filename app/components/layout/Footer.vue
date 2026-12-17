@@ -57,7 +57,7 @@ const columns: FooterColumn[] = [
     class="bg-[#FCFCFA] pt-[clamp(3rem,7vw,9rem)]"
     data-scroll-reveal-ignore
   >
-    <footer class="bg-[#EBE8E0] text-xs tracking-[0.12em] text-primary-900 uppercase">
+    <footer class="bg-footer text-xs tracking-[0.12em] text-primary-900 uppercase">
       <div class="mx-auto max-w-(--breakpoint-2xl) px-8 py-[clamp(1.5rem,2.5vw,2.5rem)]">
         <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
           <nav
