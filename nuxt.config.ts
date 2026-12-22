@@ -63,7 +63,9 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       // 300 is for the homepage statement; the rest are the weights already in use.
-      { name: 'Inter', weights: [300, 400, 500, 600, 700], styles: ['normal', 'italic'] }
+      { name: 'Inter', weights: [300, 400, 500, 600, 700], styles: ['normal', 'italic'] },
+      // Home hero heading only; Prata ships in a single weight.
+      { name: 'Prata', weights: [400], styles: ['normal'] }
     ]
   },
   // Not used: no prerendering to check links on, no llms.txt, and the

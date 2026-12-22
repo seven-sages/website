@@ -42,6 +42,7 @@
     --color-strand-4: #E3ECE8;
 
     --font-sans: "Inter", sans-serif;
+    --font-serif: "Prata", serif;
 }
 
 /* Grows all rem-sized text and spacing with the viewport on wide screens:

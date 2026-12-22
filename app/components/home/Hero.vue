@@ -42,12 +42,12 @@ const { height } = useWindowSize()
       <div class="absolute inset-0 bg-black opacity-70 mix-blend-multiply" />
 
       <div class="relative flex h-full w-full items-center justify-center p-4">
-        <div class="flex flex-col items-center gap-3 text-center">
-          <h1 class="max-w-4xl self-center text-center text-5xl leading-none font-semibold text-white max-[400px]:text-[1.8rem] md:text-[4rem] 2xl:max-w-full">
+        <div class="flex flex-col items-center gap-4 text-center">
+          <h1 class="font-serif max-w-4xl self-center text-center text-5xl leading-none font-semibold text-white max-[400px]:text-[1.8rem] md:text-[4rem] 2xl:max-w-full">
             {{ plainText(hero.Header) }}
           </h1>
           <span
-            class="max-w-10/12 self-center text-center text-[1.3rem] leading-tight font-normal text-white md:max-w-8/12 md:text-[1.8rem] lg:max-w-[48ch]"
+            class="max-w-10/12 self-center text-center text-[1.3rem] leading-none font-normal text-white md:max-w-8/12 md:text-[1.8rem]"
             v-html="hero.Tagline"
           />
         </div>
