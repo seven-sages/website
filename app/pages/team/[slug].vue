@@ -134,5 +134,13 @@ useSchemaOrg([
         </dl>
       </div>
     </div>
+
+    <BaseUnderlineLink
+      to="/team"
+      back
+      class="mt-[clamp(3rem,5vw,6rem)] text-[clamp(1.05rem,1.3vw,1.6rem)]"
+    >
+      Back to team
+    </BaseUnderlineLink>
   </article>
 </template>
