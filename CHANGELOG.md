@@ -2,6 +2,131 @@
 
 <!-- version list -->
 
+## v1.2.0 (2026-12-22)
+
+### Bug Fixes
+
+- Left-align mobile drawer content and give it the site background
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Show footer colour when overscrolling past the bottom
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+### Build System
+
+- Migrate to pnpm, @nuxt/eslint and GitHub release workflows
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+### Code Style
+
+- Drop all-caps text in footer ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Increase team page spacing ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Increase vertical spacing on home strands, blog, contact and team member pages
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Lighten and narrow the home hero tagline ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Lighten team page section headings ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Replace the Prata serif with Inter site-wide ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Restore the Prata serif and tighter text spacing in the home hero
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Restyle publication filters and raise secondary text contrast to AAA
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Widen the home hero tagline ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+### Features
+
+- Add back to team link on team member pages ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Add nuxt-seo with per-page meta, social cards, sitemap and structured data
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Add parallax drift to the home hero image ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Consolidate navigation into a single bar and retire news, events and standalone gender/genre pages
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Open external strand links in a new tab with an Open label
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Redesign about page with two-column section layout
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Redesign database page to match about page layout
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Redesign footer and move funding partners into it
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Redesign home hero and caption home images with Directus credits
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Redesign homepage strands and add scroll fade-in animations
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Redesign imprint page to match about page layout
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Redesign publications list with type filters and year sorting
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Redesign team page and add individual team member pages
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Replace home hero heading with a logo that docks into the navbar on scroll
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Restore overlay home hero with credit popover and parallax image
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Restore serif home hero and link team members back to the overview
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Reveal strands statement word by word with eased scroll
+  ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Scale text and navbar with viewport width ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+- Show team images as portraits ([#6](https://github.com/seven-sages/website/pull/6),
+  [`a0d076c`](https://github.com/seven-sages/website/commit/a0d076c20c580e0316f6a543ef480dc9ae03ac28))
+
+
 ## v1.1.0 (2026-12-17)
 
 ### Bug Fixes
