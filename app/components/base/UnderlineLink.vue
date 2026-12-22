@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // A text link whose underline rises to fill the text on hover and focus; the
-// text then takes the page background colour.
-const props = defineProps<{ to: string }>()
+// text then takes the page background colour. With `back`, the arrow leads the
+// text and points left.
+const props = defineProps<{ to: string, back?: boolean }>()
 
 const external = computed(() => /^https?:\/\//i.test(props.to))
 </script>
@@ -13,8 +14,15 @@ const external = computed(() => /^https?:\/\//i.test(props.to))
     class="underline-link"
   >
     <span class="underline-link__content">
+      <span
+        v-if="back"
+        aria-hidden="true"
+      >←</span>
       <slot />
-      <span aria-hidden="true">{{ external ? "↗" : "→" }}</span>
+      <span
+        v-if="!back"
+        aria-hidden="true"
+      >{{ external ? "↗" : "→" }}</span>
       <span
         v-if="external"
         class="sr-only"
